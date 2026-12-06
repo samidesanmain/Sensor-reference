@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comprehensive Research on Types of Sensors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE an engineering reference portal: exact, calm, dense but airy; print turns it into a formal academic table
+   IDEA a component datasheet library: cobalt title strip, numbered parts, drawings on paper-white plates
+   PICTURE the 3-column table itself, each row carrying its own schematic plate that animates on hover and zooms in a modal
+   COLOUR white ground, ink #101828, cobalt #1240e0 strip and accent, nine category hues for badges; night #0a0d18
+   TYPE Inter for text and headings, JetBrains Mono for numbers, acronyms and tags
+   LAYOUT sticky nav; cobalt hero with title left, stats and print right; toolbar; full-width table card with sticky head; rows stack as cards below 720px */
+:root{--navh:56px;--sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;--mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Consolas,monospace}
+body{--bg:#fff;--ink:#101828;--mute:#5d6676;--line:#e4e7ee;--panel:#fff;--soft:#f4f6fb;--head:#f7f8fb;--accent:#1240e0;--hero:#1240e0;--hover:#f1f4ff;--paper:#fcfcfd;--pline:#e1e4ea;--shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.06);color-scheme:light}
+body.dark{--bg:#0a0d18;--ink:#e7eaf3;--mute:#9aa3b5;--line:#232a3d;--panel:#10152a;--soft:#151b31;--head:#131a2f;--accent:#8aa2ff;--hero:#10289a;--hover:#172045;--paper:#f4f5f8;--pline:#2c3452;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(var(--navh) + 52px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;transition:background .2s,color .2s}
+button{font:inherit;color:inherit}
+.nav{position:sticky;top:0;z-index:20;height:var(--navh);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 max(4vw,16px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.brand svg{flex:none}
+.brand small{font:500 13px var(--mono);color:var(--mute)}
+.tbtn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel);cursor:pointer;font-size:14px;font-weight:500}
+.tbtn:hover{border-color:var(--accent)}
+.tbtn .moon{display:none}
+body.dark .tbtn .moon{display:block}
+body.dark .tbtn .sun{display:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hero{background:var(--hero);color:#fff;padding:clamp(28px,4vw,52px) max(4vw,16px)}
+.hin{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 48px;align-items:end}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.025em;font-weight:700;margin:0 0 14px;text-wrap:balance}
+.lede{margin:0;max-width:60ch;color:rgba(255,255,255,.88);font-size:16.5px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.stat{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font:600 clamp(26px,3vw,34px)/1.1 var(--mono);letter-spacing:-.02em}
+.stat span{font-size:13.5px;color:rgba(255,255,255,.85)}
+.pbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;border:0;border-radius:12px;background:#fff;color:#1240e0;font-weight:600;font-size:15.5px;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.pbtn:hover{background:#eef2ff}
+.pbtn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+main{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 56px}
+.tools{display:grid;gap:14px;margin-bottom:18px}
+.sbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.search{position:relative;flex:1 1 320px}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.search input{width:100%;min-height:48px;padding:0 44px 0 42px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:16px var(--sans);box-shadow:var(--shadow)}
+.search input:focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
+.search kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%);font:500 13px var(--mono);color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:1px 7px;background:var(--soft)}
+.count{font-size:14px;color:var(--mute);white-space:nowrap}
+.count b{font-family:var(--mono);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel);cursor:pointer;font-size:14px;font-weight:500;transition:background .15s,border-color .15s,color .15s}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--c,var(--accent));flex:none}
+.chip em{font:600 13px var(--mono);font-style:normal;color:var(--mute)}
+.chip:hover:not(:disabled){border-color:var(--c,var(--accent))}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip[aria-pressed=true] em{color:inherit;opacity:.75}
+.chip:disabled{opacity:.45;cursor:default}
+.card{border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:var(--shadow);overflow:clip}
+table.st{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}
+.st col.c1{width:25%}
+.st col.c2{width:212px}
+.st thead th{position:sticky;top:var(--navh);z-index:5;background:var(--head);text-align:left;font-size:13.5px;font-weight:600;padding:12px 16px;border-bottom:1px solid var(--line)}
+.st td{padding:16px;border-bottom:1px solid var(--line);vertical-align:top;transition:background .15s}
+.st tr:last-child td{border-bottom:0}
+tr.row{cursor:pointer}
+tr.row:hover td{background:var(--hover)}
+tr.row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.cat td{background:var(--soft);padding:10px 16px;box-shadow:inset 4px 0 0 var(--c)}
+.cat span{font-weight:600}
+.cat em{font:500 13px var(--mono);font-style:normal;color:var(--mute);margin-left:10px;white-space:nowrap}
+.no{display:block;font:600 13px var(--mono);color:var(--accent);margin-bottom:4px}
+.n b{display:block;font-size:16px;font-weight:600;line-height:1.3}
+.n i{display:block;font:500 13px/1.45 var(--mono);font-style:normal;color:var(--mute);margin:4px 0 10px}
+.badge{display:inline-block;font:600 13px/1 var(--mono);padding:5px 8px;border-radius:6px;color:var(--c);background:color-mix(in srgb,var(--c) 11%,transparent);border:1px solid color-mix(in srgb,var(--c) 32%,transparent)}
+body.dark .badge{color:color-mix(in srgb,var(--c) 55%,#fff)}
+.fig{display:block;padding:6px;border:1px solid var(--pline);border-radius:10px;background:var(--paper);cursor:zoom-in;line-height:0}
+.fig svg{display:block;width:176px;height:auto;transition:transform .25s ease}
+tr.row:hover .fig svg{transform:scale(1.05)}
+.x{font-size:15px;line-height:1.62}
+.empty td{padding:40px 16px;text-align:center;color:var(--mute)}
+.empty button{margin-left:8px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel);cursor:pointer}
+.note{margin:18px 2px 0;font-size:13.5px;color:var(--mute);max-width:90ch}
+svg text{font:500 7px 'Inter',Arial,sans-serif;fill:#262626}
+svg .tm{text-anchor:middle}
+svg .te{text-anchor:end}
+svg .tw{fill:#fff}
+svg .tr{fill:#c62828}
+svg .tb{fill:#1565c0}
+svg .ty{fill:#a76200}
+svg .k{fill:none;stroke:#1d1d1f;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+svg .k2{fill:none;stroke:#1d1d1f;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg .kt{fill:none;stroke:#1d1d1f;stroke-width:1;stroke-linejoin:round}
+svg .o{stroke:#1d1d1f;stroke-width:1.5;stroke-linejoin:round}
+svg .g{fill:none;stroke:#7a7f88;stroke-width:1}
+svg .r{fill:none;stroke:#c62828;stroke-width:1.5;stroke-linecap:round}
+svg .b{fill:none;stroke:#1565c0;stroke-width:1.5;stroke-linecap:round}
+svg .y{fill:none;stroke:#d98a00;stroke-width:1.5;stroke-linecap:round}
+svg .dash{stroke-dasharray:3 2}
+.spin,.sl,.sll,.sh,.sw,.bob{transform-box:fill-box;transform-origin:center}
+tr.row:hover .sll,.fx .sll{animation:slideL 1.8s ease-in-out infinite}
+tr.row:hover .sw,.fx .sw{animation:swing 2s ease-in-out infinite}
+tr.row:hover .bob,.fx .bob{animation:bob 1.8s ease-in-out infinite}
+@keyframes slideL{50%{transform:translateX(-10px)}}
+@keyframes swing{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+@keyframes bob{50%{transform:translateY(4px)}}
+tr.row:hover .fl,tr.row:focus-visible .fl,.fx .fl{stroke-dasharray:4 3;animation:flow 1s linear infinite}
+tr.row:hover .pu,tr.row:focus-visible .pu,.fx .pu{animation:pulse 1.3s ease-in-out infinite}
+tr.row:hover .spin,.fx .spin{animation:spin 4s linear infinite}
+tr.row:hover .sl,.fx .sl{animation:slide 1.6s ease-in-out infinite}
+tr.row:hover .sh,.fx .sh{animation:shake .45s ease-in-out infinite}
+@keyframes flow{to{stroke-dashoffset:-14}}
+@keyframes pulse{50%{opacity:.35}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes slide{50%{transform:translateX(8px)}}
+@keyframes shake{50%{transform:translateY(-3px)}}
+dialog{border:0;padding:0;border-radius:18px;width:min(1000px,94vw);max-height:92vh;background:var(--panel);color:var(--ink);box-shadow:0 24px 64px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(8,12,28,.58)}
+dialog[open]{animation:pop .2s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}}
+.mh{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:20px 24px 0}
+.mh h2{margin:2px 0 6px;font-size:clamp(22px,3vw,30px);line-height:1.1;letter-spacing:-.02em}
+.mh .no{font-size:14px}
+.macr{font:500 14px var(--mono);color:var(--mute);margin-right:10px}
+.xbtn{flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--panel);cursor:pointer;display:grid;place-items:center}
+.mgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;padding:18px 24px 8px;overflow:auto}
+.mfig{background:var(--paper);border:1px solid var(--pline);border-radius:14px;padding:12px;align-self:start}
+.mfig svg{display:block;width:100%;height:auto}
+.mdesc{margin:0 0 16px;font-size:15.5px;line-height:1.62}
+.meta{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 14px;margin:0;font-size:14.5px}
+.meta dt{color:var(--mute)}
+.meta dd{margin:0;font-weight:500}
+.apps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.apps li{font-size:13.5px;padding:4px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+.mf{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 24px 20px;flex-wrap:wrap}
+.mf small{color:var(--mute);font-size:13.5px}
+.mf div{display:flex;gap:8px}
+.nbtn{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);cursor:pointer;font-weight:500}
+.nbtn:hover{border-color:var(--accent)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:40;max-width:min(560px,92vw);padding:12px 16px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:14.5px;box-shadow:var(--shadow)}
+.ponly{display:none}
+@media (max-width:900px){.hin{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:720px){
+.st thead,.st colgroup{display:none}
+.st,.st tbody,.st tr,.st td{display:block;width:100%}
+.st tr.row{padding:14px 16px;border-bottom:1px solid var(--line)}
+.st tr.row td{border:0;padding:4px 0;background:transparent!important}
+.st .cat td{border-bottom:1px solid var(--line)}
+.n{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-items:baseline}
+.n .no{grid-row:1/3}
+.n .badge{grid-column:2;justify-self:start}
+.fig{margin:6px 0}
+.fig svg{width:100%;max-width:330px;margin:0 auto}
+.mgrid{grid-template-columns:minmax(0,1fr)}
+.mh,.mgrid,.mf{padding-left:16px;padding-right:16px}
+.search kbd{display:none}
+.stats{gap:8px}
+.stat{padding:10px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@page{size:A4;margin:12mm 11mm}
+@media print{
+body,body.dark{--bg:#fff;--ink:#000;--mute:#444;--line:#9aa0aa;--panel:#fff;--soft:#eef1f6;--head:#e9ecf2;--accent:#1240e0;--paper:#fff;--pline:#c9ced6;--shadow:none;color-scheme:light;font-size:10pt;background:#fff}
+.nav,.tools,.pbtn,.stats,dialog,.toast,.empty,.note{display:none!important}
+.ponly{display:block}
+.hero{background:#fff;color:#000;padding:0 0 10px;border-bottom:2px solid #000;margin-bottom:10px}
+.hin{display:block}
+h1{font-size:22pt;margin:0 0 6px}
+.lede{color:#222;font-size:10pt;max-width:none}
+main{max-width:none;padding:0}
+.card{border:1px solid #9aa0aa;border-radius:0;box-shadow:none;overflow:visible}
+.st thead{display:table-header-group}
+.st thead th{position:static;background:#e9ecf2;border-bottom:1.5px solid #000;font-size:9.5pt;padding:6px 8px}
+.st col.c1{width:22%}
+.st col.c2{width:170px}
+.st td{padding:8px;border-bottom:1px solid #b8bdc6}
+.st tr{break-inside:avoid;page-break-inside:avoid}
+.st tr[hidden]{display:table-row!important}
+.cat{break-after:avoid;page-break-after:avoid}
+.cat td{font-size:10.5pt;padding:6px 8px}
+.fig{border:1px solid #c9ced6;cursor:default;padding:3px}
+.fig svg{width:152px;transform:none!important}
+.x{font-size:9.3pt;line-height:1.45}
+.n b{font-size:10.2pt}
+.badge{font-size:8pt}
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact;animation:none!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d1d1f"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c62828"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1565c0"/></marker>
+<marker id="ay" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d98a00"/></marker>
+<pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#fff"/><path d="M0 0V4" stroke="#6a6a6a" stroke-width="1.2"/></pattern>
+<g id="bx"><circle r="3" fill="#fff" stroke="#1565c0" stroke-width="1"/><path d="M-1.8-1.8L1.8 1.8M1.8-1.8L-1.8 1.8" stroke="#1565c0" stroke-width="1"/></g>
+<rect id="th" x="37" y="20" width="6" height="7" fill="#4a4a4a"/>
+<path id="drop" d="M0 0c-3 4-4 6-4 8a4 4 0 0 0 8 0c0-2-1-4-4-8z" fill="#5b9bd5" stroke="#1565c0" stroke-width=".8"/>
+</defs>
+</svg>
+
+<nav class="nav" aria-label="Site">
+<div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#1240e0"/><path d="M5 15h4l2-6 4 10 2-4h4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Sensor Reference <small>v2</small></div>
+<button class="tbtn" id="theme" type="button" aria-pressed="false"><svg class="sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Dark mode</span></button>
+</nav>
+
+<header class="hero">
+<div class="hin">
+<div>
+<h1>Comprehensive Research on Types of Sensors</h1>
+<p class="lede">An engineering reference database of sensors used in electrical, instrumentation and embedded systems. Each entry gives the standard name, a schematic drawing of the sensing principle, and what it measures, how it works and where it is applied. Click any row or drawing for an enlarged view and quick-reference data.</p>
+</div>
+<div>
+<div class="stats">
+<div class="stat"><b id="stTotal">0</b><span>Total sensors</span></div>
+<div class="stat"><b id="stCats">0</b><span>Categories</span></div>
+<div class="stat"><b id="stShown">0</b><span>Currently shown</span></div>
+</div>
+<button class="pbtn" id="print" type="button"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7h-3M7 14h10v7H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Print / Save as PDF</button>
+</div>
+</div>
+</header>
+
+<main>
+<div class="tools">
+<div class="sbar">
+<label class="search"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" type="search" autocomplete="off" placeholder="Search by name, acronym, category or keyword" aria-label="Search sensors"><kbd>/</kbd></label>
+<div class="count" id="count" aria-live="polite"></div>
+</div>
+<div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+</div>
+
+<div class="card">
+<table class="st">
+<colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
+<thead><tr><th scope="col">Name of Sensor</th><th scope="col">Drawing</th><th scope="col">Description</th></tr></thead>
+<tbody id="tb"></tbody>
+</table>
+</div>
+<p class="note">Drawings are schematic and not to scale. Typical figures (ranges, sensitivities, wavelengths) are representative of common commercial parts; consult the relevant datasheet or standard for design work. Printing always outputs the complete table, whatever filter is active.</p>
+</main>
+
+<dialog id="dlg" aria-labelledby="mName">
+<div class="mh">
+<div><span class="no" id="mNo"></span><h2 id="mName"></h2><span class="macr" id="mAcr"></span><span id="mBadge"></span></div>
+<button class="xbtn" id="mClose" type="button" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+</div>
+<div class="mgrid">
+<div class="mfig" id="mFig"></div>
+<div>
+<p class="mdesc" id="mDesc"></p>
+<dl class="meta">
+<dt>Measured quantity</dt><dd id="mQty"></dd>
+<dt>Output type</dt><dd id="mOut"></dd>
+<dt>Category</dt><dd id="mCat"></dd>
+<dt>Typical applications</dt><dd><ul class="apps" id="mApps"></ul></dd>
+</dl>
+</div>
+</div>
+<div class="mf"><small>Esc to close, ← → to browse</small><div><button class="nbtn" id="mPrev" type="button">← Previous</button><button class="nbtn" id="mNext" type="button">Next →</button></div></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+{
+const CATS = [
+  {k:'temp', chip:'Temperature', full:'Temperature & Thermal', c:'#d9480f'},
+  {k:'prox', chip:'Proximity & Position', full:'Proximity, Position & Displacement', c:'#1c64f2'},
+  {k:'opt',  chip:'Optical', full:'Optical & Light', c:'#b7791f'},
+  {k:'mot',  chip:'Motion & Inertial', full:'Motion, Speed & Inertial', c:'#7c3aed'},
+  {k:'pres', chip:'Pressure & Force', full:'Pressure, Force & Strain', c:'#0f766e'},
+  {k:'flow', chip:'Flow & Level', full:'Flow & Level', c:'#0284c7'},
+  {k:'acou', chip:'Acoustic', full:'Acoustic & Vibration', c:'#c026d3'},
+  {k:'chem', chip:'Chemical & Environmental', full:'Chemical, Gas & Environmental', c:'#15803d'},
+  {k:'bio',  chip:'Biomedical & Electrical', full:'Biomedical & Electrical', c:'#e11d48'}
+];
+
+const SENSORS = [
+  {
+    id: 1, name: 'Thermocouple', acronym: 'TC, Types K / J / T / N / R / S', category: 'temp',
+    measuredQuantity: 'Temperature difference, via thermoelectric EMF', outputType: 'Analog (µV–mV, self-generated)',
+    apps: ['Furnaces and kilns', 'Gas-turbine and engine exhaust', 'Boiler flame-failure valves'],
+    svg: `<rect class="g dash" x="88" y="22" width="12" height="46"/>
+<path class="r fl" d="M22 45L70 30H114V33"/>
+<path class="b fl" d="M22 45L70 60H114V57"/>
+<circle cx="22" cy="45" r="3" fill="#1d1d1f"/>
+<path class="pu" d="M22 72c-7-5-4-11 0-17c1 4 5 6 4 11c2-2 2-4 2-6c3 5 1 10-6 12z" fill="#e4572e"/>
+<circle class="o" cx="114" cy="45" r="12" fill="#fff"/>
+<text x="114" y="48" class="tm" style="font-size:8px">mV</text>
+<text x="34" y="27" class="tr">Metal A</text>
+<text x="34" y="66" class="tb">Metal B</text>
+<text x="4" y="84">Hot junction</text>
+<text x="76" y="16">Cold junction</text>`,
+    description: `Measures temperature at the junction of two dissimilar metal wires over an exceptionally wide range (Type K: about −200 °C to +1260 °C). It works by the Seebeck effect: a temperature difference between the hot (measuring) junction and the cold (reference) junction generates a small EMF, roughly 41 µV/°C for Type K, so cold-junction compensation is needed to report absolute temperature. Rugged, self-powered and fast-responding, thermocouples are used in furnaces and kilns, gas-turbine and engine exhaust monitoring, and flame-failure safety valves in gas boilers and water heaters.`
+  },
+  {
+    id: 2, name: 'Resistance Temperature Detector', acronym: 'RTD, Pt100 / Pt1000', category: 'temp',
+    measuredQuantity: 'Temperature, via metal resistance', outputType: 'Analog (resistance, 100 Ω at 0 °C)',
+    apps: ['Food and pharmaceutical processing', 'Laboratory reference thermometry', 'Power-plant bearing and winding temperature'],
+    svg: `<rect class="o" x="16" y="22" width="74" height="42" rx="3" fill="#eef0f3"/>
+<path class="fl" d="M84 28H26V34H80V40H26V46H80V52H26V58H84" fill="none" stroke="#6b6b6b" stroke-width="1.6"/>
+<path class="k" d="M84 28H122M84 58H122M104 58V72H122"/>
+<circle class="o" cx="125" cy="28" r="2.5" fill="#fff"/><circle class="o" cx="125" cy="58" r="2.5" fill="#fff"/><circle class="o" cx="125" cy="72" r="2.5" fill="#fff"/>
+<text x="130" y="31">A</text><text x="130" y="61">B</text><text x="130" y="75">B′</text>
+<text x="16" y="16">Pt film on ceramic</text>
+<text x="96" y="16">Pt100</text>
+<text x="10" y="84">R = R₀(1 + αT), α = 0.00385</text>`,
+    description: `Measures temperature through the predictable rise in electrical resistance of a pure metal, most commonly platinum. A Pt100 element reads 100 Ω at 0 °C and increases by about 0.385 Ω/°C (α = 0.00385 per IEC 60751); a small constant excitation current converts resistance into a voltage, and 3- or 4-wire connections cancel the resistance of the lead wires. RTDs offer excellent accuracy, stability and repeatability from about −200 °C to +600 °C. Typical uses include pharmaceutical and food processing, laboratory reference thermometry, and bearing and winding temperature monitoring in power plants.`
+  },
+  {
+    id: 3, name: 'Thermistor', acronym: 'NTC / PTC', category: 'temp',
+    measuredQuantity: 'Temperature, via ceramic resistance', outputType: 'Analog (resistance, strongly non-linear)',
+    apps: ['Battery-pack monitoring', 'Digital clinical thermometers', 'Inrush-current limiting'],
+    svg: `<path class="k" d="M4 32H20M50 32H66"/>
+<rect class="k" x="20" y="26" width="30" height="12"/>
+<path class="k" d="M12 48H18L56 16"/>
+<text x="22" y="58">−t°</text>
+<path class="k" d="M8 76H30M44 76H66"/>
+<ellipse class="pu" cx="37" cy="76" rx="7" ry="6" fill="#3b3b3b"/>
+<text x="4" y="89">Glass bead</text>
+<path class="g" d="M80 12V70H134"/>
+<path class="r fl" d="M84 16Q92 58 132 64"/>
+<text x="74" y="16">R</text>
+<text x="128" y="80">T</text>
+<text x="100" y="34" class="tr">NTC</text>`,
+    description: `Measures temperature with a resistor made of sintered metal-oxide ceramic (manganese, nickel or cobalt oxides) whose resistance changes strongly with temperature. In an NTC thermistor resistance falls exponentially as temperature rises, about −4 %/°C near room temperature, and is linearised with the β or Steinhart–Hart equation; PTC types rise sharply above a switching temperature and act as resettable protectors. High sensitivity and low cost make them ideal for roughly −50 °C to +150 °C, in battery-pack and charger monitoring, digital clinical thermometers, 3D-printer hot-ends and inrush-current limiting in power supplies.`
+  },
+  {
+    id: 4, name: 'Infrared Temperature Sensor', acronym: 'IR thermopile, e.g. MLX90614', category: 'temp',
+    measuredQuantity: 'Surface temperature, without contact', outputType: 'Analog (thermopile mV) or Digital (SMBus / I²C)',
+    apps: ['Forehead and ear thermometers', 'Electrical panel inspection', 'Food-safety and kiln checks'],
+    svg: `<rect class="o" x="4" y="22" width="16" height="46" fill="#f4cfc4"/>
+<path class="r fl" d="M24 34q4-3 8 0t8 0 8 0 8 0 8 0" marker-end="url(#ar)"/>
+<path class="r fl" d="M24 45q4-3 8 0t8 0 8 0 8 0 8 0" marker-end="url(#ar)"/>
+<path class="r fl" d="M24 56q4-3 8 0t8 0 8 0 8 0 8 0" marker-end="url(#ar)"/>
+<rect class="o" x="74" y="26" width="34" height="38" rx="2" fill="#e9ebee"/>
+<path d="M74 31V59" stroke="#1565c0" stroke-width="3"/>
+<path class="kt" d="M82 54l3-18l3 18l3-18l3 18l3-18l3 18"/>
+<path class="k" d="M108 38H132M108 52H132"/>
+<text x="112" y="34">Vout</text><text x="112" y="62">GND</text>
+<text x="26" y="20" class="tr">IR 8–14 µm</text>
+<text x="2" y="80">Object</text>
+<text x="70" y="76">Thermopile</text>
+<text x="70" y="86" class="tb">Filter window</text>`,
+    description: `Measures the surface temperature of an object without contact by sensing the infrared radiation it emits, which increases with temperature according to the Stefan–Boltzmann law. A lens and an 8–14 µm filter window direct the radiation onto a thermopile, a series string of micro-thermocouples whose hot junctions sit on an absorbing membrane, producing a voltage proportional to the net radiant heat; an internal thermistor compensates for the sensor's own temperature and the reading is corrected for target emissivity. Applications include forehead and ear thermometers, thermal inspection of electrical panels and bearings, and food-safety and kiln temperature checks.`
+  },
+  {
+    id: 5, name: 'Bimetallic Strip', acronym: 'Thermostatic bimetal', category: 'temp',
+    measuredQuantity: 'Temperature, as mechanical deflection', outputType: 'Mechanical / switch (on–off contact)',
+    apps: ['Thermostats in irons and kettles', 'Circuit-breaker thermal trips', 'Dial thermometers'],
+    svg: `<rect class="o" x="6" y="26" width="8" height="44" fill="url(#hatch)"/>
+<path class="g dash" d="M14 44H112M14 48H112"/>
+<path d="M14 44Q72 44 110 18" fill="none" stroke="#1565c0" stroke-width="3"/>
+<path d="M14 48Q74 48 113 22" fill="none" stroke="#c62828" stroke-width="3"/>
+<path class="k2" d="M108 11H130M124 11V4"/>
+<text x="84" y="8">Contact</text>
+<text x="18" y="34" class="tb">Invar (low α)</text>
+<text x="26" y="62" class="tr">Brass (high α)</text>
+<path class="pu" transform="translate(40 12)" d="M22 72c-7-5-4-11 0-17c1 4 5 6 4 11c2-2 2-4 2-6c3 5 1 10-6 12z" fill="#e4572e"/>
+<text x="72" y="82">Heat</text>
+<text x="96" y="62">Cold (dashed)</text>`,
+    description: `Measures, or reacts to, temperature by mechanical deflection. Two metals with different coefficients of thermal expansion, such as brass and Invar, are bonded along their length; when heated the high-expansion layer lengthens more, so the strip bends toward the low-expansion side by an amount proportional to the temperature change. The movement can open or close electrical contacts directly or, wound into a spiral, rotate a pointer over a scale. It is used in thermostats for irons, kettles and heaters, thermal-overload trips in circuit breakers and motor starters, and dial thermometers.`
+  },
+  {
+    id: 6, name: 'Semiconductor IC Temperature Sensor', acronym: 'LM35, TMP36, DS18B20', category: 'temp',
+    measuredQuantity: 'Temperature, via transistor base–emitter voltage', outputType: 'Analog (10 mV/°C, LM35) or Digital (1-Wire, DS18B20)',
+    apps: ['Electronics thermal management', 'Battery chargers', 'Embedded data loggers'],
+    svg: `<rect x="26" y="14" width="40" height="36" rx="4" fill="#2f2f2f"/>
+<text x="46" y="35" class="tm tw" style="font-size:8px">LM35</text>
+<path class="k" d="M34 50V60L22 72V76M46 50V76M58 50V60L70 72V76"/>
+<text x="22" y="85" class="tm">+Vs</text><text x="46" y="85" class="tm">Vout</text><text x="70" y="85" class="tm">GND</text>
+<path class="g" d="M90 12V68H136"/>
+<path class="r fl" d="M92 66L134 22"/>
+<text x="84" y="12">V</text>
+<text x="128" y="78">T</text>
+<text x="106" y="62">10 mV/°C</text>`,
+    description: `Measures ambient or board temperature and delivers it as a calibrated, linear electrical output from a single integrated circuit. It exploits the temperature dependence of a transistor's base–emitter voltage: the difference in V<sub>BE</sub> between two transistors run at different current densities is proportional to absolute temperature, and on-chip circuitry scales it, for example to 10 mV/°C in the LM35 (±0.5 °C at 25 °C, −55 °C to +150 °C). Digital versions such as the DS18B20 add an ADC and a 1-Wire interface with ±0.5 °C accuracy. Typical uses are thermal management of electronics, battery chargers, HVAC controllers and embedded data loggers.`
+  },
+  {
+    id: 7, name: 'Inductive Proximity Sensor', acronym: 'Eddy-current proximity switch', category: 'prox',
+    measuredQuantity: 'Presence of metal targets (1–40 mm)', outputType: 'Digital (PNP / NPN switch)',
+    apps: ['Machine-tool end-of-travel', 'Counting metal parts on conveyors', 'Gear-tooth and piston sensing'],
+    svg: `<rect class="o" x="8" y="30" width="56" height="30" fill="#e9ebee"/>
+<path class="g" d="M14 30V60M20 30V60M26 30V60M32 30V60M38 30V60M44 30V60M50 30V60"/>
+<rect x="64" y="32" width="6" height="26" fill="#b87333"/>
+<path class="k" d="M8 45H2"/>
+<path class="b dash fl" d="M70 38C88 30 88 60 70 52M70 34C100 20 100 70 70 56"/>
+<rect class="o" x="104" y="24" width="10" height="42" fill="#9aa3ad"/>
+<ellipse class="r pu" cx="109" cy="45" rx="2.5" ry="9"/>
+<text x="100" y="19">Metal</text>
+<text x="54" y="25">Coil</text>
+<text x="76" y="19" class="tb">Field</text>
+<path class="g" d="M71 74H103" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="87" y="85" class="tm">Sn</text>
+<text x="8" y="74">M18 body</text>
+<text x="118" y="56" class="tr">Eddy</text>`,
+    description: `Detects the presence of metallic objects without contact. An oscillator drives a coil wound on an open ferrite core, projecting a high-frequency magnetic field from the sensor face; a metal target entering this field has eddy currents induced in it, which absorb energy and damp the oscillation, and a trigger circuit switches the PNP or NPN output when the amplitude falls. Rated sensing distances are typically 1–40 mm and are largest for ferrous metals. It is widely used for machine-tool end-of-travel detection, counting metal parts on conveyors, and sensing gear teeth or cylinder piston positions.`
+  },
+  {
+    id: 8, name: 'Capacitive Proximity Sensor', acronym: 'Capacitive level / presence switch', category: 'prox',
+    measuredQuantity: 'Presence or level of any material', outputType: 'Digital (switch output)',
+    apps: ['Hopper and tank level detection', 'Packaging fill checks', 'Touch-sensitive controls'],
+    svg: `<rect class="o" x="8" y="28" width="50" height="34" rx="2" fill="#dfe6ee"/>
+<circle class="o" cx="20" cy="45" r="4.5" fill="#fff"/><path class="kt" d="M17 42l6 6"/>
+<path d="M60 38V52" stroke="#1d1d1f" stroke-width="3"/>
+<path d="M60 28V34M60 56V62" stroke="#1d1d1f" stroke-width="3"/>
+<path class="r dash fl" d="M61 41C84 34 84 28 61 31M61 49C84 56 84 62 61 59M61 43C104 36 104 20 61 29M61 47C104 54 104 70 61 61"/>
+<rect class="o" x="98" y="16" width="34" height="56" fill="#fff"/>
+<rect x="99" y="40" width="32" height="31" fill="#cfe2f5"/>
+<text x="20" y="20">Electrodes</text>
+<text x="68" y="14" class="tr">E-field</text>
+<text x="8" y="74">Sensitivity adj.</text>
+<text x="138" y="84" class="te">Any dielectric</text>`,
+    description: `Detects nearby objects of almost any material, including liquids, plastics, wood, grain and powders. The sensing electrodes form a capacitor whose fringing electric field extends in front of the sensor face; an object with a dielectric constant higher than air increases the capacitance, which shifts the frequency or amplitude of an internal oscillator until the output switches. Sensitivity is set with a potentiometer, which also allows detection through non-metallic tank walls. Applications include level detection in hoppers and tanks, checking fill levels on packaging lines, and touch-sensitive controls.`
+  },
+  {
+    id: 9, name: 'Ultrasonic Distance Sensor', acronym: 'Sonar ranging module, HC-SR04', category: 'prox',
+    measuredQuantity: 'Distance, about 2 cm to 4 m', outputType: 'Digital (echo pulse width ∝ distance)',
+    apps: ['Robot obstacle avoidance', 'Vehicle parking sensors', 'Tank and silo level'],
+    svg: `<rect class="o" x="4" y="26" width="46" height="36" rx="2" fill="#dbe7f5"/>
+<circle class="o" cx="16" cy="44" r="9" fill="#cfd4da"/><circle class="k" cx="16" cy="44" r="4"/>
+<circle class="o" cx="38" cy="44" r="9" fill="#cfd4da"/><circle class="k" cx="38" cy="44" r="4"/>
+<text x="16" y="22" class="tm">T</text><text x="38" y="22" class="tm">R</text>
+<rect class="o" x="124" y="12" width="8" height="68" fill="url(#hatch)"/>
+<path class="r fl" d="M54 38H120" marker-end="url(#ar)"/>
+<path class="b fl" d="M120 52H54" marker-end="url(#ab)"/>
+<text x="56" y="32" class="tr">40 kHz burst</text>
+<text x="76" y="63" class="tb">Echo</text>
+<text x="112" y="8">Object</text>
+<text x="4" y="74">HC-SR04</text>
+<text x="56" y="84">d = v · t / 2</text>`,
+    description: `Measures the distance to an object by echo ranging with sound above the audible range. The transmitter emits a short burst of 40 kHz ultrasound (eight cycles in the HC-SR04), the receiver detects the reflected echo, and distance is computed from the round-trip time as d = v·t/2, where v ≈ 343 m/s in air at 20 °C, so temperature compensation improves accuracy. Typical range is about 2 cm to 4 m, and it works on transparent or dark targets that defeat optical sensors. Uses include robot obstacle avoidance, vehicle parking sensors, and non-contact level measurement in tanks and silos.`
+  },
+  {
+    id: 10, name: 'Linear Variable Differential Transformer', acronym: 'LVDT', category: 'prox',
+    measuredQuantity: 'Linear displacement (±0.1 to ±250 mm)', outputType: 'Analog (AC, demodulated to DC)',
+    apps: ['Servo-valve and actuator feedback', 'Precision dimensional gauging', 'Structural and materials testing'],
+    svg: `<rect class="o" x="20" y="24" width="32" height="12" fill="#d6e4f5"/><rect class="o" x="54" y="24" width="32" height="12" fill="#f6d6d2"/><rect class="o" x="88" y="24" width="32" height="12" fill="#d6e4f5"/>
+<rect class="o" x="20" y="54" width="32" height="12" fill="#d6e4f5"/><rect class="o" x="54" y="54" width="32" height="12" fill="#f6d6d2"/><rect class="o" x="88" y="54" width="32" height="12" fill="#d6e4f5"/>
+<text x="36" y="33" class="tm">S1</text><text x="70" y="33" class="tm">P</text><text x="104" y="33" class="tm">S2</text>
+<path class="g" d="M14 38H126M14 52H126"/>
+<g class="sl"><path class="k" d="M4 45H44"/><rect x="44" y="40" width="54" height="10" rx="1" fill="#4a4a4a"/><text x="71" y="48" class="tm tw">Core</text></g>
+<path class="k" d="M8 16H34" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="38" y="19">x</text>
+<text x="12" y="78">Vout = VS1 − VS2</text>
+<text x="12" y="88">P: AC excitation, 1–10 kHz</text>`,
+    description: `Measures linear displacement with very high resolution. It consists of a primary coil excited with AC (typically 1–10 kHz) placed between two secondary coils wired in series opposition, with a movable ferromagnetic core running through the bore; at the null position the secondary voltages cancel, and moving the core increases coupling to one secondary, giving an output whose amplitude is proportional to displacement and whose phase indicates direction. Because the core never touches the coils, measurement is frictionless and wear-free. Applications include servo-valve and actuator position feedback, precision dimensional gauging, and structural and materials testing.`
+  },
+  {
+    id: 11, name: 'Linear / Rotary Potentiometer', acronym: 'Potentiometric position sensor', category: 'prox',
+    measuredQuantity: 'Linear or angular position', outputType: 'Analog (voltage ratio)',
+    apps: ['Throttle-position sensors', 'Joysticks and RC servo feedback', 'Robot joint angles'],
+    svg: `<path class="k" d="M12 52H28l4-8l8 16l8-16l8 16l8-16l8 16l4-8H108"/>
+<circle class="o" cx="10" cy="52" r="2.5" fill="#fff"/><circle class="o" cx="110" cy="52" r="2.5" fill="#fff"/>
+<path class="k" d="M52 15V44" marker-end="url(#a)"/>
+<circle class="o" cx="52" cy="12" r="2.5" fill="#fff"/>
+<text x="58" y="16">2: Wiper (Vout)</text>
+<text x="2" y="68">1: V+</text>
+<text x="92" y="68">3: GND</text>
+<g class="spin"><circle class="o" cx="124" cy="26" r="10" fill="#e9ebee"/><path class="k2" d="M124 26L130 18"/></g>
+<path class="r fl" d="M111 38A15 15 0 0 0 137 38" marker-end="url(#ar)"/>
+<text x="122" y="56" class="tr">θ</text>
+<text x="4" y="86">Vout = V+ · (x / L)</text>`,
+    description: `Measures linear or angular position as a voltage ratio. A wiper slides along a resistive track made of carbon, cermet or conductive plastic that is connected across a reference voltage, so the wiper forms a voltage divider whose output is directly proportional to its position. It gives an absolute reading at power-up with very simple electronics, but the sliding contact wears over millions of cycles and can become noisy. Typical uses include throttle-position and pedal sensors, joysticks and RC servo position feedback, and joint-angle measurement in robots.`
+  },
+  {
+    id: 12, name: 'Rotary Encoder', acronym: 'Optical incremental encoder (A / B / Z)', category: 'prox',
+    measuredQuantity: 'Shaft angle, speed and direction', outputType: 'Digital (quadrature pulse trains)',
+    apps: ['CNC machines and servo motors', 'Robot joints', 'Rotary control knobs'],
+    svg: `<circle class="o" cx="36" cy="45" r="30" fill="#f1f3f5"/>
+<g class="spin"><path d="M58 45H64M55.1 56L60.2 59M47 64.1L50 69.2M36 67V73M25 64.1L22 69.2M16.9 56L11.8 59M14 45H8M16.9 34L11.8 31M25 25.9L22 20.8M36 23V17M47 25.9L50 20.8M55.1 34L60.2 31" stroke="#1d1d1f" stroke-width="3.2"/></g>
+<circle cx="36" cy="45" r="5" fill="#3b3b3b"/>
+<rect class="o pu" x="58" y="38" width="8" height="14" fill="#f3b23c"/>
+<path class="k" d="M74 30h6v-10h8v10h8v-10h8v10h8v-10h8v10h8"/>
+<path class="b" d="M74 58h10v-10h8v10h8v-10h8v10h8v-10h8v10h4"/>
+<text x="68" y="28">A</text><text x="68" y="56" class="tb">B</text>
+<text x="76" y="76">A leads B by 90°</text>
+<text x="2" y="88">Slotted disc</text>
+<text x="76" y="86">→ direction</text>`,
+    description: `Measures shaft rotation angle, speed and direction. In an optical incremental encoder an LED shines through a disc with evenly spaced slots onto photodetectors, producing a pulse as each slot passes; two tracks offset by 90° electrical (channels A and B in quadrature) reveal the direction of rotation from which channel leads, and an index pulse (Z) marks one reference position per turn. Counting every edge of A and B gives four times the line count per revolution, while absolute encoders read a Gray-coded pattern instead. Encoders are used in CNC machines and servo motors, robot joints, printers and rotary control knobs.`
+  },
+  {
+    id: 13, name: 'Hall Effect Sensor', acronym: 'Linear or switching Hall IC, SS49E / A3144', category: 'prox',
+    measuredQuantity: 'Magnetic flux density', outputType: 'Analog (ratiometric) or Digital (switch / latch)',
+    apps: ['Brushless DC motor commutation', 'Wheel-speed and crankshaft sensing', 'Lid and position detection'],
+    svg: `<rect class="o" x="30" y="26" width="70" height="38" fill="#e8eef7"/>
+<path class="r" d="M6 45H30M100 45H126"/>
+<path class="r fl" d="M34 45H96" marker-end="url(#ar)"/>
+<text x="10" y="40" class="tr">I</text>
+<g class="pu"><use href="#bx" x="44" y="35"/><use href="#bx" x="84" y="35"/><use href="#bx" x="44" y="55"/><use href="#bx" x="84" y="55"/></g>
+<path class="k" d="M65 26V10M65 64V80"/>
+<text x="70" y="14">VH +</text>
+<text x="70" y="82">VH −</text>
+<text x="106" y="30" class="tb">B ⊗</text>
+<text x="2" y="88">VH = IB / (nqt)</text>`,
+    description: `Measures magnetic flux density, and through it position, proximity, speed or current. When current flows through a thin semiconductor plate placed in a perpendicular magnetic field, the Lorentz force pushes charge carriers toward one edge, creating a Hall voltage V<sub>H</sub> = IB/(nqt) across the plate; integrated sensors add amplification, temperature compensation and either a ratiometric analog output or a digital switch/latch output. Being contactless and solid-state, they are extremely reliable in dirty environments. Applications include brushless DC motor commutation, wheel-speed and crankshaft position sensing, and lid or cover detection in consumer devices.`
+  },
+  {
+    id: 14, name: 'Reed Switch', acronym: 'Magnetic reed contact', category: 'prox',
+    measuredQuantity: 'Presence of a magnetic field', outputType: 'Digital (dry contact closure)',
+    apps: ['Door and window alarm contacts', 'Float level switches', 'Bicycle speed pickups'],
+    svg: `<rect class="o" x="22" y="32" width="84" height="24" rx="12" fill="#eef6fb"/>
+<path class="k" d="M4 44H22M106 44H136"/>
+<path d="M22 44L70 41" stroke="#555" stroke-width="2.5"/>
+<path d="M106 44L58 47" stroke="#555" stroke-width="2.5"/>
+<rect x="38" y="66" width="26" height="12" fill="#c62828"/><rect x="64" y="66" width="26" height="12" fill="#1565c0"/>
+<text x="51" y="75" class="tm tw">N</text><text x="77" y="75" class="tm tw">S</text>
+<path class="g dash fl" d="M44 66C44 20 84 20 84 66"/>
+<text x="22" y="24">Glass + inert gas</text>
+<text x="92" y="24">Ni–Fe reeds</text>
+<text x="96" y="76">Magnet</text>
+<text x="4" y="88">Contacts close in field</text>`,
+    description: `Detects the presence of a magnetic field, usually from a permanent magnet, as a simple contact closure. Two flexible nickel–iron reeds are hermetically sealed in a glass capsule filled with inert gas; an external field magnetises the overlapping reed ends with opposite poles, so they attract and close the circuit, then spring apart when the field is removed. It needs no power, has very high off-resistance, and is immune to dust and moisture. Typical applications are door and window alarm contacts, float-operated level switches, and bicycle and fitness-equipment speed pickups.`
+  },
+  {
+    id: 15, name: 'LiDAR', acronym: 'Light Detection and Ranging', category: 'prox',
+    measuredQuantity: 'Distance and 3-D point cloud', outputType: 'Digital (UART / Ethernet point data)',
+    apps: ['Autonomous vehicles', 'Aerial and topographic surveying', 'Robot mapping (SLAM)'],
+    svg: `<rect class="o" x="8" y="50" width="38" height="26" rx="3" fill="#e9ebee"/>
+<rect class="o" x="12" y="36" width="30" height="14" rx="2" fill="#3b3b3b"/>
+<rect class="pu" x="34" y="40" width="6" height="6" fill="#c62828"/>
+<path class="k" d="M10 30A17 5 0 0 1 44 30" marker-end="url(#a)"/>
+<text x="2" y="18">360° scan</text>
+<path class="r fl" d="M40 43L117 15M40 43L106 46M40 43L119 72" stroke-dasharray="3 2"/>
+<g fill="#1d1d1f"><circle cx="118" cy="8" r="1.4"/><circle cx="118" cy="14" r="1.4"/><circle cx="119" cy="20" r="1.4"/><circle cx="120" cy="26" r="1.4"/><circle cx="108" cy="34" r="1.4"/><circle cx="108" cy="40" r="1.4"/><circle cx="108" cy="46" r="1.4"/><circle cx="108" cy="52" r="1.4"/><circle cx="120" cy="62" r="1.4"/><circle cx="120" cy="68" r="1.4"/><circle cx="121" cy="74" r="1.4"/><circle cx="122" cy="80" r="1.4"/><circle cx="114" cy="30" r="1.4"/><circle cx="114" cy="57" r="1.4"/></g>
+<text x="46" y="22" class="tr">905 nm laser</text>
+<text x="4" y="88">d = c · t / 2</text>
+<text x="66" y="88">Point cloud</text>`,
+    description: `Measures distance and builds three-dimensional maps of the surroundings using laser light. A laser emits short pulses (commonly at 905 nm or 1550 nm) and a fast photodetector times their reflection from surfaces, so range follows from d = c·t/2; a spinning head, rotating mirror or solid-state scanner sweeps the beam to collect hundreds of thousands of points per second as a point cloud. Its centimetre-level accuracy at ranges of tens to hundreds of metres sets it apart from ultrasonic and radar sensing. It is used in autonomous vehicles, aerial and topographic surveying, and robot mapping and localisation (SLAM).`
+  },
+  {
+    id: 16, name: 'Time-of-Flight Sensor', acronym: 'ToF, VL53L0X / VL53L1X', category: 'prox',
+    measuredQuantity: 'Distance, up to about 2–4 m', outputType: 'Digital (I²C, millimetres)',
+    apps: ['Camera autofocus and proximity', 'Gesture sensing', 'Drone altitude hold'],
+    svg: `<rect x="6" y="28" width="36" height="26" rx="2" fill="#2f2f2f"/>
+<circle class="pu" cx="15" cy="41" r="4.5" fill="#f3b23c"/>
+<rect x="24" y="35" width="12" height="12" fill="#9aa3ad"/>
+<path d="M28 35V47M32 35V47M24 39H36M24 43H36" stroke="#5a5a5a" stroke-width=".6"/>
+<text x="15" y="64" class="tm">VCSEL</text><text x="32" y="72" class="tm">SPAD</text>
+<rect class="o" x="122" y="10" width="8" height="48" fill="url(#hatch)"/>
+<path class="r fl" d="M46 34H118" marker-end="url(#ar)"/>
+<path class="b fl" d="M118 48H46" marker-end="url(#ab)"/>
+<text x="58" y="29" class="tr">940 nm pulse</text>
+<text x="58" y="58" class="tb">Returned photons</text>
+<text x="48" y="12">d = c · Δt / 2</text>
+<path class="r" d="M52 74h6v-6h4v6h72"/>
+<path class="b" d="M52 86h28v-6h4v6h50"/>
+<path class="g" d="M61 78H81" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="88" y="81">Δt</text>`,
+    description: `Measures short distances, up to about 2–4 m, by timing the flight of light on a single chip. A 940 nm vertical-cavity surface-emitting laser (VCSEL) fires very short infrared pulses and a single-photon avalanche diode (SPAD) array detects the returning photons; the chip builds a histogram of photon arrival times and computes distance from d = c·Δt/2, largely independent of target colour and reflectance. Parts such as the VL53L0X report millimetre distances over I²C and reject ambient light. Applications include smartphone camera autofocus and proximity detection, gesture sensing, drone altitude hold and robot collision avoidance.`
+  },
+  {
+    id: 17, name: 'Photoresistor', acronym: 'LDR, CdS cell', category: 'opt',
+    measuredQuantity: 'Illuminance (light level)', outputType: 'Analog (resistance, ≈1 MΩ dark to ≈1 kΩ bright)',
+    apps: ['Automatic street lights', 'Night lights', 'Light-level switching in toys and alarms'],
+    svg: `<circle class="o" cx="40" cy="42" r="26" fill="#f3e3c2"/>
+<path d="M22 30H58V36H22V42H58V48H22V54H58" fill="none" stroke="#8a5a2b" stroke-width="2.2"/>
+<path class="k" d="M30 68V86M50 68V86"/>
+<path class="y fl" d="M84 4L62 20" marker-end="url(#ay)"/>
+<path class="y fl" d="M94 12L68 30" marker-end="url(#ay)"/>
+<text x="98" y="10" class="ty">Light</text>
+<path class="k" d="M90 60H98M128 60H136"/>
+<rect class="k" x="98" y="55" width="30" height="10"/>
+<path class="y fl" d="M98 38L106 50" marker-end="url(#ay)"/>
+<path class="y fl" d="M108 36L116 48" marker-end="url(#ay)"/>
+<text x="4" y="84">CdS</text>
+<text x="88" y="78">R ↓ as lux ↑</text>
+<text x="88" y="88">≈1 MΩ → 1 kΩ</text>`,
+    description: `Measures light intensity (illuminance) as a change in resistance. It is a cadmium sulphide (CdS) film laid as a zigzag track between two electrodes; photons with energy above the band gap free electron–hole pairs, so resistance falls from around 1 MΩ in darkness to roughly 1 kΩ or less in bright light. It is inexpensive and its spectral response (peak near 540 nm) resembles that of the human eye, but it responds slowly (tens of milliseconds) and the use of cadmium is restricted under RoHS. Applications include automatic street and garden lights, night lights, and light-level switching in toys and alarms.`
+  },
+  {
+    id: 18, name: 'Photodiode', acronym: 'PN / PIN photodiode', category: 'opt',
+    measuredQuantity: 'Optical power (irradiance)', outputType: 'Analog (photocurrent, via TIA to voltage)',
+    apps: ['Fibre-optic receivers', 'Pulse oximeters', 'Barcode scanners and light meters'],
+    svg: `<path d="M18 58H34L26 46Z" fill="#1d1d1f"/>
+<path class="k2" d="M18 46H34"/>
+<path class="k" d="M26 46V30H62M26 58V74"/>
+<path class="k" d="M20 74H32M22 77H30M24 80H28"/>
+<path class="y fl" d="M4 34L16 44" marker-end="url(#ay)"/>
+<path class="y fl" d="M2 46L14 54" marker-end="url(#ay)"/>
+<text x="2" y="27" class="ty">Light</text>
+<path class="o" d="M62 22V58L94 40Z" fill="#fff"/>
+<text x="65" y="34" style="font-size:9px">−</text><text x="65" y="54" style="font-size:9px">+</text>
+<path class="k" d="M62 50H54V62M48 62H60M50 65H58M52 68H56"/>
+<path class="k" d="M44 30V12H66M88 12H104V40"/>
+<rect class="k" x="66" y="8" width="22" height="8"/>
+<circle cx="44" cy="30" r="1.6" fill="#1d1d1f"/><circle cx="104" cy="40" r="1.6" fill="#1d1d1f"/>
+<path class="k" d="M94 40H128"/><circle class="o" cx="130" cy="40" r="2" fill="#fff"/>
+<text x="77" y="6" class="tm">Rf</text>
+<text x="29" y="26">Iph</text>
+<text x="110" y="35">Vout</text>
+<text x="68" y="80">Vout = Iph · Rf</text>`,
+    description: `Measures light intensity as a current that is linear over many decades of irradiance. Photons absorbed in or near the depletion region of a PN or PIN junction generate electron–hole pairs that the junction field sweeps apart, producing a photocurrent proportional to incident optical power; reverse bias (photoconductive mode) gives nanosecond response, while zero bias (photovoltaic mode) gives the lowest noise. A transimpedance amplifier converts the current to a voltage, V<sub>out</sub> = I<sub>ph</sub>·R<sub>f</sub>, and silicon devices respond from about 400 to 1100 nm. Uses include fibre-optic receivers, pulse oximeters, barcode scanners, and light and laser power meters.`
+  },
+  {
+    id: 19, name: 'Phototransistor', acronym: 'NPN optical transistor', category: 'opt',
+    measuredQuantity: 'Light intensity, with internal gain', outputType: 'Analog current or digital switch',
+    apps: ['Optocouplers', 'Slotted and reflective object sensors', 'Line-following robots'],
+    svg: `<circle class="o" cx="50" cy="48" r="16" fill="#fff"/>
+<path d="M44 38V58" stroke="#1d1d1f" stroke-width="2.5"/>
+<path class="k" d="M44 43L56 36V26"/>
+<path class="k" d="M44 53L54 59" marker-end="url(#a)"/>
+<path class="k" d="M54 59L56 60V78M50 78H62M52 81H60M54 84H58"/>
+<rect class="k" x="52" y="8" width="8" height="18"/>
+<path class="k" d="M56 8V3"/>
+<text x="62" y="7">V+</text>
+<text x="42" y="19">RL</text>
+<circle cx="56" cy="30" r="1.6" fill="#1d1d1f"/>
+<path class="k" d="M56 30H100"/><circle class="o" cx="102" cy="30" r="2" fill="#fff"/>
+<text x="92" y="24">Vout</text>
+<path class="y fl" d="M12 30L34 42" marker-end="url(#ay)"/>
+<path class="y fl" d="M8 44L32 52" marker-end="url(#ay)"/>
+<text x="4" y="24" class="ty">Light</text>
+<text x="60" y="42">C</text><text x="60" y="70">E</text>
+<text x="76" y="54">Ic ≈ β · Iph</text>
+<text x="76" y="66">Base = light</text>`,
+    description: `Measures light intensity with built-in current gain. It is a bipolar transistor whose base–collector junction is exposed to light; the photocurrent generated there acts as base current and is amplified by the transistor's gain β (typically 100–1000), giving outputs in milliamps where a photodiode gives microamps. The trade-off is slower response (microseconds) and poorer linearity, so it is mostly used as a light-operated switch with a load resistor R<sub>L</sub>. Typical applications are optocouplers, slotted and reflective object sensors, paper and edge detection in printers, and line-following robots.`
+  },
+  {
+    id: 20, name: 'RGB Color Sensor', acronym: 'Filtered photodiode array, TCS34725', category: 'opt',
+    measuredQuantity: 'Colour (R, G, B) and illuminance', outputType: 'Digital (I²C, 16-bit per channel)',
+    apps: ['Sorting products by colour', 'Display colour calibration', 'Reading diagnostic test strips'],
+    svg: `<rect class="o" x="8" y="16" width="52" height="52" rx="2" fill="#2f2f2f"/>
+<rect x="13" y="21" width="9" height="9" fill="#e53935"/><rect x="24" y="21" width="9" height="9" fill="#43a047"/><rect x="35" y="21" width="9" height="9" fill="#1e88e5"/><rect x="46" y="21" width="9" height="9" fill="#f2f2f2"/>
+<rect x="13" y="32" width="9" height="9" fill="#43a047"/><rect x="24" y="32" width="9" height="9" fill="#1e88e5"/><rect x="35" y="32" width="9" height="9" fill="#f2f2f2"/><rect x="46" y="32" width="9" height="9" fill="#e53935"/>
+<rect x="13" y="43" width="9" height="9" fill="#1e88e5"/><rect x="24" y="43" width="9" height="9" fill="#f2f2f2"/><rect x="35" y="43" width="9" height="9" fill="#e53935"/><rect x="46" y="43" width="9" height="9" fill="#43a047"/>
+<rect x="13" y="54" width="9" height="9" fill="#f2f2f2"/><rect x="24" y="54" width="9" height="9" fill="#e53935"/><rect x="35" y="54" width="9" height="9" fill="#43a047"/><rect x="46" y="54" width="9" height="9" fill="#1e88e5"/>
+<circle class="o pu" cx="80" cy="22" r="5" fill="#fff6d5"/>
+<text x="88" y="24">White LED</text>
+<path class="y fl" d="M84 28L104 60" marker-end="url(#ay)"/>
+<rect class="o" x="92" y="64" width="44" height="10" fill="#e53935"/>
+<path class="r fl" d="M100 62L64 46" marker-end="url(#ar)"/>
+<text x="114" y="84" class="tm">Sample</text>
+<text x="8" y="78">R, G, B + clear filters</text>
+<text x="8" y="88">→ 4 ADCs → I²C</text>`,
+    description: `Measures the colour (spectral composition) and intensity of light reflected from or emitted by a surface. An array of photodiodes is covered with red, green, blue and unfiltered (clear) filters, usually behind an IR-blocking filter; each channel integrates its photocurrent in its own ADC, the ratios of the R, G and B readings give chromaticity, and the clear channel gives illuminance and correlated colour temperature. A white LED normally lights the sample for reflective measurements, and data are read over I²C. Applications include sorting products by colour, display and backlight colour calibration, ambient-light-adaptive screens, and reading diagnostic test strips.`
+  },
+  {
+    id: 21, name: 'IR Receiver Module', acronym: 'Demodulating IR receiver, TSOP38238 / VS1838B', category: 'opt',
+    measuredQuantity: 'Modulated infrared signals (38 kHz carrier)', outputType: 'Digital (active-low, demodulated)',
+    apps: ['TV and air-conditioner remote controls', 'Short-range IR data links', 'Modulated break-beam detectors'],
+    svg: `<rect class="o" x="4" y="32" width="18" height="24" rx="3" fill="#e9ebee"/>
+<circle class="pu" cx="22" cy="44" r="3" fill="#7b1f1f"/>
+<path class="r pu" d="M30 44l2-5l2 10l2-10l2 10l2-10l2 10l2-5M52 44l2-5l2 10l2-10l2 10l2-10l2 10l2-5"/>
+<text x="28" y="30" class="tr">38 kHz bursts</text>
+<rect x="80" y="30" width="26" height="30" rx="2" fill="#2f2f2f"/>
+<path d="M80 36A8 9 0 0 0 80 54Z" fill="#5a5a5a"/>
+<text x="93" y="48" class="tm tw">TSOP</text>
+<path class="k" d="M86 60V74M93 60V74M100 60V74"/>
+<path class="k" d="M110 30h4v10h8v-10h4v10h6v-10h4"/>
+<text x="138" y="22" class="te">Active-low out</text>
+<text x="4" y="68">IR LED, 940 nm</text>
+<text x="4" y="86">PIN + AGC + band-pass + demod.</text>`,
+    description: `Detects modulated infrared signals, such as those from a remote control, while ignoring ambient light. A PIN photodiode sensitive around 940 nm feeds a preamplifier with automatic gain control, a band-pass filter tuned to the carrier frequency (typically 38 kHz) and a demodulator, so the output is a clean, active-low digital copy of the transmitted data envelope. Sunlight and lamps produce steady or low-frequency signals that the filter rejects. It is used in TV, air-conditioner and audio remote controls, short-range IR data links, and modulated break-beam detectors.`
+  },
+  {
+    id: 22, name: 'CMOS / CCD Image Sensor', acronym: 'Active-pixel sensor / charge-coupled device', category: 'opt',
+    measuredQuantity: '2-D light image (per-pixel intensity)', outputType: 'Digital (MIPI CSI-2 / parallel video)',
+    apps: ['Smartphone and digital cameras', 'Machine-vision inspection', 'Medical endoscopy'],
+    svg: `<path class="k2" d="M10 62V32" marker-end="url(#a)"/>
+<ellipse class="o" cx="50" cy="45" rx="5" ry="24" fill="#d6e8f7"/>
+<path class="y fl" d="M10 30H50L102 64.5M10 30L102 64.5"/>
+<rect class="o" x="102" y="20" width="30" height="50" fill="#e9ebee"/>
+<path class="g" d="M108 20V70M114 20V70M120 20V70M126 20V70M102 26H132M102 32H132M102 38H132M102 44H132M102 50H132M102 56H132M102 62H132"/>
+<g class="pu"><rect x="114" y="38" width="6" height="6" fill="#e53935"/><rect x="120" y="38" width="6" height="6" fill="#43a047"/><rect x="114" y="44" width="6" height="6" fill="#43a047"/><rect x="120" y="44" width="6" height="6" fill="#1e88e5"/></g>
+<text x="2" y="76">Scene</text>
+<text x="50" y="80" class="tm">Lens</text>
+<text x="117" y="80" class="tm">Pixel array</text>
+<text x="117" y="89" class="tm">Bayer RGGB</text>
+<text x="56" y="12">Photons → e⁻ → V</text>`,
+    description: `Measures a two-dimensional image by converting the light falling on each of millions of pixels into an electrical signal. Each pixel's photodiode accumulates charge in proportion to the light it receives during the exposure; a CCD shifts these charge packets across the chip to a single output amplifier, while a CMOS active-pixel sensor places an amplifier in every pixel and integrates the ADCs on-chip, giving lower power and faster readout. Colour is obtained with a Bayer mosaic of red, green and blue filters (RGGB) followed by interpolation. Applications include smartphone and digital cameras, machine-vision inspection, medical endoscopy, and astronomical imaging.`
+  },
+  {
+    id: 23, name: 'Fiber Optic Sensor', acronym: 'Fiber Bragg grating, FBG', category: 'opt',
+    measuredQuantity: 'Strain and temperature', outputType: 'Optical (Bragg wavelength shift, read by interrogator)',
+    apps: ['Bridge and dam structural monitoring', 'Pipeline and downhole sensing', 'Transformer hot-spot temperature'],
+    svg: `<rect x="4" y="36" width="132" height="18" fill="#f2f4f7"/>
+<path class="g" d="M4 36H136M4 54H136"/>
+<rect x="4" y="42" width="132" height="6" fill="#d6e8f7"/>
+<path class="pu" d="M58 42V48M62 42V48M66 42V48M70 42V48M74 42V48M78 42V48M82 42V48M86 42V48" stroke="#1d1d1f" stroke-width="1.6"/>
+<path class="kt" d="M58 33V30H62V33"/>
+<text x="60" y="27" class="tm">Λ</text>
+<path class="y fl" d="M6 24H44" marker-end="url(#ay)"/>
+<text x="6" y="18" class="ty">Broadband in</text>
+<path class="y fl" d="M94 24H132" marker-end="url(#ay)"/>
+<text x="94" y="18" class="ty">Transmitted</text>
+<path class="r fl" d="M50 64H8" marker-end="url(#ar)"/>
+<text x="8" y="76" class="tr">λB reflected</text>
+<text x="66" y="68">λB = 2 · neff · Λ</text>
+<text x="66" y="82">Strain or T shifts λB</text>
+<text x="8" y="88">Core + cladding</text>`,
+    description: `Measures strain and temperature using light guided in an optical fibre. A fibre Bragg grating is a periodic modulation of refractive index written into the core that reflects a narrow band centred on the Bragg wavelength λ<sub>B</sub> = 2·n<sub>eff</sub>·Λ and transmits all other wavelengths; stretching or heating the fibre changes the period Λ and index n<sub>eff</sub>, shifting λ<sub>B</sub> by about 1.2 pm per microstrain or 10 pm/°C at 1550 nm, which an interrogator tracks. The sensors are immune to electromagnetic interference, intrinsically safe, and dozens can be multiplexed on one fibre. Uses include structural health monitoring of bridges, dams and aircraft, pipeline and downhole oil-and-gas monitoring, and winding hot-spot temperature in power transformers.`
+  },
+  {
+    id: 24, name: 'PIR Motion Sensor', acronym: 'Passive infrared, HC-SR501', category: 'mot',
+    measuredQuantity: 'Movement of warm bodies (change in IR)', outputType: 'Digital (high while motion detected)',
+    apps: ['Intruder alarms', 'Automatic lighting', 'Occupancy-controlled HVAC'],
+    svg: `<path class="o" d="M18 56A22 22 0 0 1 62 56Z" fill="#f4f4f4"/>
+<path class="g" d="M26 56V41M33 56V36M40 56V34M47 56V36M54 56V41"/>
+<rect class="o" x="12" y="56" width="56" height="8" fill="#3b3b3b"/>
+<g class="sl"><circle class="k" cx="112" cy="18" r="5"/>
+<path class="k" d="M112 23V48M112 48L104 64M112 48L120 64M112 30L102 40M112 30L122 38"/></g>
+<path class="k" d="M128 74H98" marker-end="url(#a)"/>
+<text x="100" y="86">Motion</text>
+<path class="r dash fl" d="M100 32L64 44" marker-end="url(#ar)"/>
+<text x="66" y="28" class="tr">IR ≈ 10 µm</text>
+<text x="12" y="28">Fresnel lens</text>
+<path class="b pu" d="M8 80H28Q32 70 36 80Q40 90 44 80H66"/>
+<text x="8" y="73">Output: ± pulse</text>`,
+    description: `Detects the movement of people and animals by sensing changes in the infrared radiation (about 8–14 µm) emitted by warm bodies. The pyroelectric crystal, typically lithium tantalate, produces surface charge only when its temperature changes; two elements wired in opposition cancel uniform changes such as sunlight, while a faceted Fresnel lens divides the view into zones so that a moving person heats each element in turn and produces a bipolar signal. An internal JFET buffers this tiny signal and the module amplifies and compares it to drive a digital output. Applications include intruder alarms, automatic lighting, occupancy-controlled HVAC and automatic doors.`
+  },
+  {
+    id: 25, name: 'MEMS Accelerometer', acronym: 'Capacitive MEMS, ADXL345 / MPU-6050', category: 'mot',
+    measuredQuantity: 'Acceleration and tilt (±2 to ±16 g)', outputType: 'Digital (I²C / SPI) or Analog',
+    apps: ['Smartphone screen rotation and step counting', 'Airbag crash detection', 'Machine vibration monitoring'],
+    svg: `<rect class="k" x="6" y="12" width="112" height="64"/>
+<path class="k" d="M6 45h4l3-6l4 12l4-12l4 12l4-12l4 12l3-6H44"/>
+<path class="k" d="M84 45h3l3-6l4 12l4-12l4 12l4-12l4 12l3-6H118"/>
+<g class="sh"><rect class="o" x="44" y="30" width="40" height="30" fill="#b9bec6"/>
+<text x="64" y="48" class="tm" style="font-size:9px">m</text></g>
+<path d="M48 24H80M48 66H80" stroke="#1565c0" stroke-width="2.5"/>
+<path class="g" d="M64 12V24M64 66V76"/>
+<text x="84" y="25" class="tb">C1</text><text x="84" y="70" class="tb">C2</text>
+<path class="r pu" d="M130 62V24" marker-end="url(#ar)"/>
+<text x="127" y="72" class="tr">a</text>
+<text x="8" y="87">ΔC = C1 − C2 ∝ a</text>
+<text x="78" y="87">x = ma / k</text>`,
+    description: `Measures acceleration, including the static acceleration of gravity, along one to three axes. In a MEMS accelerometer a silicon proof mass is suspended on micro-springs between fixed electrodes; under acceleration the mass deflects by x = ma/k, increasing one capacitance and decreasing the other, and the differential change ΔC is converted to a voltage or digital reading with full-scale ranges typically from ±2 g to ±16 g. Because gravity is sensed, it also reports tilt and orientation. Applications include smartphone screen rotation and step counting, airbag crash detection, and vibration and condition monitoring of machines.`
+  },
+  {
+    id: 26, name: 'MEMS Gyroscope', acronym: 'Vibratory rate gyro, L3GD20 / MPU-6050', category: 'mot',
+    measuredQuantity: 'Angular rate (°/s), up to ±2000 °/s', outputType: 'Digital (I²C / SPI)',
+    apps: ['Drone and gimbal stabilisation', 'Camera optical image stabilisation', 'Vehicle stability control'],
+    svg: `<g class="sl"><rect class="o" x="50" y="30" width="34" height="30" fill="#b9bec6"/>
+<text x="67" y="48" class="tm" style="font-size:9px">m</text></g>
+<path class="b" d="M46 22H88" marker-start="url(#ab)" marker-end="url(#ab)"/>
+<text x="67" y="15" class="tm tb">Drive v (resonant)</text>
+<path class="r pu" d="M96 30V60" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="100" y="42" class="tr">Coriolis</text>
+<text x="100" y="51" class="tr">sense</text>
+<path class="k fl" d="M20 30A15 15 0 1 1 8 54" marker-end="url(#a)"/>
+<text x="19" y="49" class="tm" style="font-size:9px">Ω</text>
+<path class="g dash" d="M46 64H88"/>
+<text x="4" y="78">Fc = −2m (Ω × v)</text>
+<text x="4" y="88">Output ∝ Ω (°/s)</text>`,
+    description: `Measures angular rate, the speed of rotation in degrees per second, about one to three axes. In a MEMS vibratory gyroscope a proof mass is driven to oscillate at resonance; when the device rotates, the Coriolis force F<sub>c</sub> = −2m(Ω × v) pushes the mass perpendicular to its drive motion, and this sense-axis displacement, detected capacitively, is proportional to the rotation rate Ω. Integrating rate gives angle but the result drifts, so gyroscopes are fused with accelerometers and magnetometers in an inertial measurement unit (IMU). Uses include drone and gimbal stabilisation, camera optical image stabilisation, vehicle stability control and VR head tracking.`
+  },
+  {
+    id: 27, name: 'Magnetometer', acronym: '3-axis eCompass, AMR / TMR / Hall', category: 'mot',
+    measuredQuantity: 'Magnetic field vector (Earth ≈ 25–65 µT)', outputType: 'Digital (I²C)',
+    apps: ['Electronic compass in phones and drones', 'Vehicle detection in parking bays', 'Geophysical surveying'],
+    svg: `<path class="k" d="M40 58V16" marker-end="url(#a)"/>
+<path class="k" d="M40 58L76 72" marker-end="url(#a)"/>
+<path class="k" d="M40 58L80 46" marker-end="url(#a)"/>
+<path class="r fl" d="M40 58L68 26" marker-end="url(#ar)" style="stroke-width:2"/>
+<text x="44" y="18">z</text><text x="78" y="80">x</text><text x="83" y="48">y</text>
+<text x="70" y="24" class="tr">B</text>
+<circle class="o" cx="112" cy="45" r="20" fill="#fff"/>
+<g class="sw"><path d="M112 28L116 45H108Z" fill="#c62828"/><path d="M112 62L116 45H108Z" fill="#9aa3ad"/></g>
+<circle cx="112" cy="45" r="1.5" fill="#1d1d1f"/>
+<text x="112" y="23" class="tm">N</text>
+<text x="4" y="76">ψ = atan2(By, Bx)</text>
+<text x="4" y="87">Earth field ≈ 25–65 µT</text>`,
+    description: `Measures the strength and direction of a magnetic field, most often the Earth's field of about 25–65 µT. Three orthogonal sensing elements using anisotropic or tunnel magnetoresistance, the Hall effect or fluxgate principles report the field components B<sub>x</sub>, B<sub>y</sub> and B<sub>z</sub>; after hard- and soft-iron calibration and tilt compensation, the heading is computed as ψ = atan2(B<sub>y</sub>, B<sub>x</sub>). It is the basis of the electronic compass in phones, drones and vehicles. Other applications include vehicle detection in parking bays, metal and ordnance detection, and geophysical surveying.`
+  },
+  {
+    id: 28, name: 'Tilt Switch', acronym: 'Rolling-ball tilt sensor, SW-520D', category: 'mot',
+    measuredQuantity: 'Tilt beyond a threshold angle', outputType: 'Digital (contact open / closed)',
+    apps: ['Tip-over safety cut-offs', 'Tamper and movement alarms', 'Orientation detection in toys'],
+    svg: `<rect class="o" x="14" y="16" width="28" height="46" rx="4" fill="#e9ebee"/>
+<path class="k" d="M22 56V80M34 56V80"/>
+<circle class="pu" cx="28" cy="54" r="7" fill="#6b7078"/>
+<text x="8" y="89">Closed</text>
+<g transform="translate(70 0) rotate(130 28 44)">
+<rect class="o" x="14" y="16" width="28" height="46" rx="4" fill="#e9ebee"/>
+<path class="k" d="M22 56V80M34 56V80"/>
+<circle cx="28" cy="24" r="7" fill="#6b7078"/>
+</g>
+<text x="100" y="88">Open</text>
+<path class="k fl" d="M56 16V40" marker-end="url(#a)"/>
+<text x="60" y="30">g</text>`,
+    description: `Detects whether a device is tilted beyond a set angle relative to gravity, giving a simple on/off output. A conductive ball (formerly a drop of mercury) moves freely inside a small sealed cylinder; when the sensor is upright the ball rests across two contacts and closes the circuit, and when it tilts past the threshold the ball rolls away and the circuit opens. It is cheap and needs no power, but it provides no angle value, for which MEMS inclinometers are used instead. Applications include tip-over safety cut-offs in heaters and appliances, tamper and movement alarms, and orientation detection in toys and simple devices.`
+  },
+  {
+    id: 29, name: 'Doppler Radar Sensor', acronym: 'Microwave CW radar, HB100 / RCWL-0516', category: 'mot',
+    measuredQuantity: 'Motion and radial speed of targets', outputType: 'Analog IF (Doppler frequency) or Digital trigger',
+    apps: ['Automatic door openers', 'Speed guns and traffic counters', 'Motion-activated lighting'],
+    svg: `<rect class="o" x="6" y="24" width="24" height="42" rx="2" fill="#f0f0f0"/>
+<rect x="11" y="29" width="14" height="14" fill="#c9a227"/><rect x="11" y="47" width="14" height="14" fill="#c9a227"/>
+<path class="b fl" d="M38 34Q44 45 38 56M48 30Q56 45 48 60M58 26Q68 45 58 64"/>
+<path class="r fl" d="M88 32Q81 45 88 58M80 35Q74 45 80 55"/>
+<g class="sll"><path class="o" d="M98 58V50H104L110 42H124L130 50H136V58Z" fill="#9aa3ad"/>
+<circle class="o" cx="106" cy="59" r="4" fill="#3b3b3b"/><circle class="o" cx="128" cy="59" r="4" fill="#3b3b3b"/></g>
+<path class="k" d="M130 72H102" marker-end="url(#a)"/>
+<text x="133" y="75">v</text>
+<text x="4" y="16" class="tb">f0 = 10.525 GHz</text>
+<text x="76" y="24" class="tr">f0 + Δf</text>
+<text x="4" y="76">Patch antennas</text>
+<text x="4" y="87">Δf = 2 v f0 / c</text>`,
+    description: `Detects motion and measures the radial speed of moving objects using microwaves. The module transmits a continuous wave (for example at 10.525 GHz or 24 GHz); energy reflected from a moving target returns shifted in frequency by Δf = 2·v·f<sub>0</sub>/c, about 19.5 Hz per km/h at 10.525 GHz, and mixing it with the transmitted signal produces a low-frequency output at the Doppler frequency. Microwaves pass through plastic enclosures and thin walls and work in darkness and over a wide temperature range. Applications include automatic door openers, police speed guns and traffic counters, and motion-activated lighting.`
+  },
+  {
+    id: 30, name: 'Optical / Magnetic Tachometer', acronym: 'Reflective optical or variable-reluctance (VR) pickup', category: 'mot',
+    measuredQuantity: 'Rotational speed (rpm)', outputType: 'Pulse train (frequency ∝ rpm)',
+    apps: ['Engine crankshaft and camshaft speed', 'Turbine overspeed protection', 'Pump, fan and conveyor rpm'],
+    svg: `<g class="spin"><use href="#th" transform="rotate(0 40 48)"/><use href="#th" transform="rotate(30 40 48)"/><use href="#th" transform="rotate(60 40 48)"/><use href="#th" transform="rotate(90 40 48)"/><use href="#th" transform="rotate(120 40 48)"/><use href="#th" transform="rotate(150 40 48)"/><use href="#th" transform="rotate(180 40 48)"/><use href="#th" transform="rotate(210 40 48)"/><use href="#th" transform="rotate(240 40 48)"/><use href="#th" transform="rotate(270 40 48)"/><use href="#th" transform="rotate(300 40 48)"/><use href="#th" transform="rotate(330 40 48)"/>
+<circle class="o" cx="40" cy="48" r="22" fill="#d5d8dd"/>
+<circle cx="40" cy="48" r="5" fill="#3b3b3b"/><rect x="38.5" y="30" width="3" height="10" fill="#f3b23c"/></g>
+<rect class="o" x="72" y="41" width="34" height="14" rx="2" fill="#e9ebee"/>
+<rect x="72" y="42" width="6" height="12" fill="#c62828"/>
+<path d="M82 41V55M85 41V55M88 41V55M91 41V55M94 41V55M97 41V55" stroke="#b87333" stroke-width="1.4"/>
+<path class="k" d="M106 48H116"/>
+<path class="b fl" d="M100 22q4-10 8 0t8 0 8 0 8 0"/>
+<text x="108" y="12" class="tb">V(t)</text>
+<path class="k" d="M18 14Q40 0 62 14" marker-end="url(#a)"/>
+<text x="66" y="14">ω</text>
+<text x="70" y="68">Magnet + coil</text>
+<text x="40" y="88" class="tm">Ferrous gear</text>
+<text x="76" y="84">f = N · rpm / 60</text>`,
+    description: `Measures the rotational speed of a shaft by counting marks or teeth as they pass. An optical tachometer shines an LED or laser onto reflective tape or a slotted disc and counts the reflected light pulses, while a magnetic variable-reluctance pickup, shown here, places a magnet and coil beside a ferrous gear so that each passing tooth changes the magnetic flux and induces a voltage pulse by Faraday's law. Either way the pulse frequency f = N·rpm/60, where N is the number of marks or teeth per revolution, gives speed, and the magnetic version needs no external power. Applications include engine crankshaft and camshaft speed sensing, turbine overspeed protection, and rpm measurement of pumps, fans and conveyors.`
+  },
+  {
+    id: 31, name: 'Strain Gauge', acronym: 'Bonded metal-foil gauge', category: 'pres',
+    measuredQuantity: 'Surface strain (microstrain)', outputType: 'Analog (ΔR, read in a Wheatstone bridge)',
+    apps: ['Bridge and aircraft structural testing', 'Sensing element in load cells', 'Pressure and torque transducers'],
+    svg: `<rect class="o" x="14" y="18" width="88" height="50" rx="2" fill="#f2e6c9"/>
+<path class="fl" d="M24 26H90V30H28V34H90V38H28V42H90V46H28V50H90V54H24" fill="none" stroke="#1d1d1f" stroke-width="1.2"/>
+<rect x="16" y="22" width="8" height="8" fill="#c77d3a"/><rect x="16" y="50" width="8" height="8" fill="#c77d3a"/>
+<path class="k" d="M16 26H4M16 54H4"/>
+<path class="r pu" d="M44 78H16" marker-end="url(#ar)"/>
+<path class="r pu" d="M72 78H100" marker-end="url(#ar)"/>
+<text x="58" y="81" class="tm tr" style="font-size:9px">ε</text>
+<text x="106" y="30">GF ≈ 2</text>
+<text x="106" y="42">120 Ω or</text>
+<text x="106" y="51">350 Ω</text>
+<text x="14" y="12">Foil grid on polyimide</text>
+<text x="4" y="89">ΔR / R = GF · ε</text>`,
+    description: `Measures mechanical strain, the relative deformation ε = ΔL/L of the surface it is bonded to. A thin metal foil grid, usually constantan, is etched on a polyimide backing and glued to the part; when the part stretches the grid lengthens and narrows, raising its resistance according to ΔR/R = GF·ε, where the gauge factor GF is about 2. Because the change is tiny (microstrain level), gauges of 120 Ω or 350 Ω are read in a Wheatstone bridge with temperature compensation. They are used in structural testing of bridges and aircraft, and as the sensing element inside load cells, torque sensors and pressure transducers.`
+  },
+  {
+    id: 32, name: 'Load Cell', acronym: 'Strain-gauge force transducer', category: 'pres',
+    measuredQuantity: 'Force or weight', outputType: 'Analog (mV/V bridge, digitised e.g. by HX711)',
+    apps: ['Retail and laboratory scales', 'Tank, hopper and truck weighing', 'Crane overload protection'],
+    svg: `<rect class="o" x="2" y="22" width="8" height="40" fill="url(#hatch)"/>
+<path class="o" d="M10 30H112V54H10Z" fill="#d5d8dd"/>
+<path d="M44 35a7 7 0 0 0 0 14H76a7 7 0 0 0 0-14Z" fill="#fff" stroke="#1d1d1f" stroke-width="1.2"/>
+<g class="pu"><rect x="40" y="27" width="8" height="3" fill="#c62828"/><rect x="72" y="27" width="8" height="3" fill="#c62828"/>
+<rect x="40" y="54" width="8" height="3" fill="#c62828"/><rect x="72" y="54" width="8" height="3" fill="#c62828"/></g>
+<text x="51" y="24" class="tr">SG ×4</text>
+<path class="r fl" d="M104 4V27" marker-end="url(#ar)"/>
+<text x="96" y="12" class="tr">F</text>
+<path class="k" d="M108 64L118 74L108 84L98 74Z"/>
+<rect x="111.5" y="67.5" width="3" height="3" fill="#c62828"/><rect x="111.5" y="77.5" width="3" height="3" fill="#c62828"/><rect x="101.5" y="77.5" width="3" height="3" fill="#c62828"/><rect x="101.5" y="67.5" width="3" height="3" fill="#c62828"/>
+<path class="k" d="M118 74H126M98 74H90"/>
+<text x="128" y="77">−</text><text x="85" y="77">+</text>
+<text x="14" y="72">Full Wheatstone bridge</text>
+<text x="14" y="85">Output ≈ 2 mV/V</text>`,
+    description: `Measures force or weight as a proportional electrical signal. An elastic metal element, such as a bending beam, S-beam, shear beam or column, deflects slightly under load, and four strain gauges bonded where strain is greatest are wired as a full Wheatstone bridge, two in tension and two in compression, which maximises sensitivity and cancels temperature effects. The rated output is typically 1–3 mV per volt of excitation at full scale, digitised by a high-resolution ADC such as the 24-bit HX711. Applications include retail and laboratory scales, tank, hopper and truck weighing, materials-testing machines and crane overload protection.`
+  },
+  {
+    id: 33, name: 'Piezoelectric Pressure / Force Sensor', acronym: 'Quartz / PZT transducer', category: 'pres',
+    measuredQuantity: 'Dynamic force, pressure and impact', outputType: 'Charge (pC), via charge amplifier or IEPE voltage',
+    apps: ['Impact and crash testing', 'Engine combustion pressure', 'Cutting-force dynamometers'],
+    svg: `<path class="r pu" d="M60 4V22" marker-end="url(#ar)"/>
+<text x="66" y="12" class="tr">F</text>
+<rect x="30" y="24" width="60" height="5" fill="#3b3b3b"/>
+<rect class="o" x="30" y="29" width="60" height="26" fill="#e3eefb"/>
+<rect x="30" y="55" width="60" height="5" fill="#3b3b3b"/>
+<g class="pu"><text x="60" y="39" class="tm tr" style="font-size:9px">+ + + + + +</text>
+<text x="60" y="52" class="tm tb" style="font-size:9px">− − − − − −</text></g>
+<path class="r pu" d="M60 86V64" marker-end="url(#ar)"/>
+<text x="66" y="82" class="tr">F</text>
+<path class="k fl" d="M90 26H100V38H104M90 58H100V48H104"/>
+<path class="o" d="M104 34V52L122 43Z" fill="#fff"/>
+<path class="k" d="M122 43H134"/>
+<text x="138" y="64" class="te">Charge amp</text>
+<text x="2" y="44">Quartz</text>
+<text x="2" y="20">Electrodes</text>
+<text x="2" y="86">Q = d · F</text>`,
+    description: `Measures dynamic force, pressure or impact. Quartz or piezoceramic crystals generate an electric charge on their faces when mechanically stressed, Q = d·F (about 2.3 pC/N for quartz), and a charge amplifier converts this charge into a proportional voltage; pressure versions place the crystal behind a thin diaphragm. The sensor is extremely stiff, with very high natural frequency and wide bandwidth, but because the charge slowly leaks away it cannot hold a truly static reading. Typical applications are impact and crash testing, combustion-pressure measurement in engines, cutting-force dynamometers on machine tools and press-fit monitoring.`
+  },
+  {
+    id: 34, name: 'Barometric Pressure Sensor', acronym: 'MEMS piezoresistive, BMP280 / BMP388', category: 'pres',
+    measuredQuantity: 'Absolute air pressure (300–1100 hPa)', outputType: 'Digital (I²C / SPI)',
+    apps: ['Altimeters in phones and drones', 'Weather stations', 'Indoor floor-level detection'],
+    svg: `<rect class="o" x="10" y="62" width="120" height="12" fill="#cfe3f3"/>
+<path class="o" d="M10 30H130V62H96L84 38H56L44 62H10Z" fill="#c3c7cd"/>
+<rect class="pu" x="52" y="27" width="7" height="3" fill="#c62828"/><rect class="pu" x="81" y="27" width="7" height="3" fill="#c62828"/>
+<path class="b fl" d="M58 4V24" marker-end="url(#ab)"/><path class="b fl" d="M70 4V24" marker-end="url(#ab)"/><path class="b fl" d="M82 4V24" marker-end="url(#ab)"/>
+<text x="88" y="12" class="tb">P</text>
+<text x="70" y="56" class="tm">Vacuum</text>
+<text x="70" y="84" class="tm">Glass base</text>
+<text x="2" y="22" class="tr">Piezoresistors</text>
+<text x="96" y="25">Si diaphragm</text>`,
+    description: `Measures absolute air pressure, from which altitude and weather trends are derived. A thin silicon diaphragm is etched over a sealed vacuum reference cavity; ambient pressure deflects the diaphragm, and piezoresistors diffused at its edges change resistance under the resulting stress (the piezoresistive effect), unbalancing an on-chip Wheatstone bridge. Integrated temperature compensation and a digital interface give typical ranges of 300–1100 hPa with relative accuracy near ±0.12 hPa, about ±1 m of altitude. It is used in smartphone and drone altimeters, weather stations, indoor floor-level detection and fitness trackers.`
+  },
+  {
+    id: 35, name: 'Bourdon Tube Gauge', acronym: 'C-type Bourdon pressure gauge', category: 'pres',
+    measuredQuantity: 'Gauge pressure of liquids and gases', outputType: 'Mechanical pointer (optional electrical transmitter)',
+    apps: ['Compressors and hydraulics', 'Boilers and steam lines', 'Gas-cylinder regulators'],
+    svg: `<circle class="o" cx="70" cy="45" r="40" fill="#fff"/>
+<path class="k" d="M36 45H32M40.6 62L37.1 64M40.6 28L37.1 26M53 15.6L51 12.1M70 11V7M87 15.6L89 12.1M99.4 28L102.9 26M104 45H108M99.4 62L102.9 64"/>
+<path d="M74 74C100 68 100 24 70 22C46 22 38 40 46 54" fill="none" stroke="#7a7f88" stroke-width="5" stroke-linecap="round"/>
+<path d="M74 74C100 68 100 24 70 22C46 22 38 40 46 54" fill="none" stroke="#e3e5e8" stroke-width="1.5"/>
+<rect class="o" x="62" y="72" width="16" height="12" fill="url(#hatch)"/>
+<path class="k" d="M46 54L60 48"/>
+<g class="sw"><circle cx="70" cy="45" r="31" fill="none"/><path d="M70 45L90 22" stroke="#c62828" stroke-width="2" stroke-linecap="round"/></g>
+<circle cx="70" cy="45" r="3" fill="#1d1d1f"/>
+<text x="2" y="20">C-tube</text>
+<text x="2" y="62">Free tip</text>
+<text x="112" y="20">Pointer</text>
+<text x="112" y="76">Socket</text>
+<text x="112" y="86">P in</text>`,
+    description: `Measures the gauge pressure of liquids and gases mechanically. A flattened, C-shaped metal tube is sealed at its free end and connected to the process at the socket; pressure inside the tube tends to straighten its curve, and the small tip movement is magnified through a link, sector gear and pinion to rotate a pointer across a calibrated dial. Spiral and helical versions provide larger movement, and electronic transmitters may couple the tip to a potentiometer or Hall sensor. Bourdon gauges are standard on compressors, hydraulic systems, boilers and steam lines, gas-cylinder regulators and process pipework.`
+  },
+  {
+    id: 36, name: 'Flex / Bend Sensor', acronym: 'Conductive-ink bend sensor', category: 'pres',
+    measuredQuantity: 'Bend angle', outputType: 'Analog (resistance, ≈25 kΩ flat to ≈100 kΩ bent)',
+    apps: ['VR and sign-language data gloves', 'Prosthetic and robotic finger feedback', 'Rehabilitation devices'],
+    svg: `<path d="M14 18H122" stroke="#1d1d1f" stroke-width="9" stroke-linecap="round"/>
+<path d="M14 18H122" stroke="#f1f1f1" stroke-width="6.5" stroke-linecap="round"/>
+<path d="M18 18H118" stroke="#3b3b3b" stroke-width="3" stroke-dasharray="5 2"/>
+<path class="k" d="M8 16H2M8 20H2"/>
+<text x="18" y="34">Flat ≈ 25 kΩ</text>
+<path d="M14 74Q70 74 116 40" fill="none" stroke="#1d1d1f" stroke-width="9" stroke-linecap="round"/>
+<path d="M14 74Q70 74 116 40" fill="none" stroke="#f1f1f1" stroke-width="6.5" stroke-linecap="round"/>
+<path d="M14 74Q70 74 116 40" fill="none" stroke="#3b3b3b" stroke-width="3" stroke-dasharray="3 4"/>
+<path class="k" d="M8 72H2M8 76H2"/>
+<text x="40" y="48">Conductive ink</text>
+<path class="r pu" d="M104 74Q122 70 126 52" marker-end="url(#ar)"/>
+<text x="112" y="84" class="tr">Bend</text>
+<text x="30" y="88">Bent ≈ 100 kΩ</text>`,
+    description: `Measures bending angle as a change in resistance. A flexible plastic strip carries a printed layer of carbon-based conductive ink divided into segments; when the strip bends with the ink on the outside, the ink stretches and opens microscopic cracks, so fewer conductive paths remain and resistance rises, for example from about 25 kΩ flat to roughly 100 kΩ when sharply bent. It is read with a simple voltage divider and is thin, light and inexpensive, though repeatability is modest. Applications include data gloves for VR and sign-language translation, robotic and prosthetic finger feedback, rehabilitation devices and interactive toys.`
+  },
+  {
+    id: 37, name: 'Force Sensitive Resistor', acronym: 'FSR, polymer thick film', category: 'pres',
+    measuredQuantity: 'Applied force or pressure', outputType: 'Analog (resistance falls with force)',
+    apps: ['Touch and pressure pads', 'Seat-occupancy detection', 'Gait-analysis insoles'],
+    svg: `<circle class="o" cx="36" cy="40" r="26" fill="#f0f0f0"/>
+<path class="kt" d="M18 26V50M18 26H50M18 34H50M18 42H50M18 50H50"/>
+<path d="M54 30V54M22 30H54M22 38H54M22 46H54M22 54H54" fill="none" stroke="#1565c0" stroke-width="1"/>
+<rect class="o" x="30" y="66" width="12" height="20" fill="#f0f0f0"/>
+<path class="kt" d="M33 64V86"/><path d="M39 64V86" stroke="#1565c0" stroke-width="1"/>
+<path class="r pu" d="M70 4L52 20" marker-end="url(#ar)"/>
+<text x="74" y="10" class="tr">F</text>
+<path class="g" d="M84 12V70H134"/>
+<path class="r fl" d="M88 22L130 62"/>
+<text x="86" y="9">log R</text>
+<text x="134" y="80" class="te">log F</text>
+<text x="106" y="30">R ≈ k / F</text>
+<text x="46" y="80">Interdigitated</text>`,
+    description: `Measures applied force or pressure over a small area as a falling resistance. A polymer thick-film sensor has a layer of conductive polymer held by a thin spacer just above a pair of interdigitated electrodes; pressing it brings more conductive particles into contact with the electrodes, so resistance drops from more than 1 MΩ at rest to a few kΩ or less under load, roughly inversely with force. It is very thin, cheap and robust but has limited accuracy (typically ±10–25 %) and hysteresis, so it suits detection more than precision weighing. Uses include touch and pressure pads, seat-occupancy detection, musical-instrument controllers and gait-analysis insoles.`
+  },
+  {
+    id: 38, name: 'Float Level Sensor', acronym: 'Magnetic float with reed switches', category: 'flow',
+    measuredQuantity: 'Liquid level (point or continuous)', outputType: 'Digital (switch points) or Analog (resistor chain)',
+    apps: ['Sump and bilge pump control', 'Fuel and water storage tanks', 'Boiler water level'],
+    svg: `<path class="k" d="M14 10V80H86V10"/>
+<rect x="15" y="40" width="70" height="39" fill="#d6e8f7"/>
+<path class="b" d="M15 40H85"/>
+<rect class="o" x="48" y="4" width="4" height="72" fill="#9aa3ad"/>
+<rect x="49" y="18" width="2" height="5" fill="#c62828"/><rect x="49" y="38" width="2" height="5" fill="#c62828"/><rect x="49" y="58" width="2" height="5" fill="#c62828"/>
+<rect class="o bob" x="38" y="34" width="24" height="12" rx="5" fill="#f2c14e"/>
+<path class="g" d="M52 20H88M62 40H88M70 64H88"/>
+<text x="90" y="22">Reed switches</text>
+<text x="90" y="42">Float + magnet</text>
+<text x="90" y="66">Liquid</text>
+<path class="k" d="M8 41V79" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="5" y="34">h</text>
+<text x="14" y="89">Tank</text>`,
+    description: `Measures, or switches at, the level of a liquid in a tank. A buoyant float, often a hollow polymer ring containing a magnet, rides on the liquid surface along a vertical stem; as it passes, the magnet closes reed switches mounted inside the stem, giving discrete level points, or switches taps on a resistor chain to give a near-continuous output. Mechanical variants use a hinged float arm driving a potentiometer, as in automotive fuel senders. Applications include sump and bilge pump control, fuel and water storage tanks, boiler water level and hydraulic reservoirs.`
+  },
+  {
+    id: 39, name: 'Ultrasonic Flow Sensor', acronym: 'Transit-time flowmeter', category: 'flow',
+    measuredQuantity: 'Flow velocity and volumetric flow rate', outputType: 'Analog (4–20 mA), pulse or digital (Modbus)',
+    apps: ['Water distribution and billing', 'District-heating heat meters', 'HVAC chilled-water loops'],
+    svg: `<rect x="4" y="28" width="132" height="34" fill="#e3f0fb"/>
+<path class="k2" d="M4 28H136M4 62H136"/>
+<path class="b fl" d="M10 45H34" marker-end="url(#ab)"/>
+<text x="10" y="41" class="tb">v</text>
+<path class="o" d="M34 28L38 16H50L46 28Z" fill="#3b3b3b"/>
+<path class="o" d="M90 62L94 74H106L102 62Z" fill="#3b3b3b"/>
+<path class="r fl" d="M42 29L98 61" marker-start="url(#ar)" marker-end="url(#ar)" stroke-dasharray="3 2"/>
+<text x="54" y="22">A</text><text x="110" y="72">B</text>
+<text x="62" y="12">t(A→B) &lt; t(B→A)</text>
+<text x="4" y="84">v ∝ Δt = tBA − tAB</text>
+<text x="136" y="87" class="te">Clamp-on</text>`,
+    description: `Measures the velocity, and hence volumetric flow rate, of liquids (and gases) in a pipe without obstructing it. Two transducers mounted diagonally on the pipe alternately send ultrasonic pulses to each other; a pulse travelling with the flow arrives sooner than one travelling against it, and the transit-time difference Δt = t<sub>BA</sub> − t<sub>AB</sub> is proportional to the mean flow velocity, which multiplied by the pipe area gives flow rate. Clamp-on versions mount outside the pipe with no pressure drop or wetted parts, and measurement is bidirectional. Applications include water distribution and billing, district-heating heat meters, HVAC chilled-water loops and chemical process lines.`
+  },
+  {
+    id: 40, name: 'Turbine Flow Sensor', acronym: 'Axial turbine flowmeter', category: 'flow',
+    measuredQuantity: 'Volumetric flow rate', outputType: 'Pulse (frequency ∝ flow, K-factor)',
+    apps: ['Fuel dispensing and aviation refuelling', 'Custody transfer', 'Hydraulic test stands'],
+    svg: `<rect x="4" y="26" width="132" height="38" fill="#e3f0fb"/>
+<path class="k2" d="M4 26H136M4 64H136"/>
+<path class="g" d="M46 26V64M94 26V64"/>
+<g class="sh"><ellipse class="o" cx="62" cy="45" rx="3" ry="16" fill="#c3c7cd" transform="rotate(20 62 45)"/>
+<ellipse class="o" cx="70" cy="45" rx="3" ry="16" fill="#c3c7cd" transform="rotate(20 70 45)"/>
+<ellipse class="o" cx="78" cy="45" rx="3" ry="16" fill="#c3c7cd" transform="rotate(20 78 45)"/></g>
+<rect class="o" x="50" y="41" width="40" height="8" rx="4" fill="#7a7f88"/>
+<rect x="64" y="6" width="12" height="20" fill="#3b3b3b"/>
+<path class="k pu" d="M84 16h4v-8h3v8h4v-8h3v8h4v-8h3v8h4v-8h3v8h4"/>
+<path class="b fl" d="M8 45H40" marker-end="url(#ab)"/>
+<text x="10" y="40" class="tb">Q</text>
+<text x="34" y="16">Pickup</text>
+<text x="70" y="78" class="tm">Rotor</text>
+<text x="4" y="86">f = K · Q</text>
+<text x="136" y="86" class="te">K = pulses per litre</text>`,
+    description: `Measures the volumetric flow rate of clean liquids and gases. The fluid drives a free-spinning multi-blade rotor mounted on bearings in the pipe, and its rotational speed is proportional to fluid velocity over the meter's linear range; a magnetic or Hall-effect pickup outside the flow senses each blade passing and produces a pulse train of frequency f = K·Q, where K is the calibration factor in pulses per litre. Accuracy of ±0.5 % or better is achievable, but bearings wear and the meter needs filtered fluid and a straight upstream pipe run. Uses include fuel dispensing and aviation refuelling, custody transfer of petroleum products, hydraulic test stands and water metering.`
+  },
+  {
+    id: 41, name: 'Venturi Differential Pressure Sensor', acronym: 'Venturi tube with DP transmitter', category: 'flow',
+    measuredQuantity: 'Flow rate, from differential pressure', outputType: 'Analog (4–20 mA from DP transmitter)',
+    apps: ['Water and wastewater mains', 'Process steam and gas', 'HVAC duct flow'],
+    svg: `<path d="M4 30H30L56 40H72L118 30H136V70H118L72 60H56L30 70H4Z" fill="#e3f0fb"/>
+<path class="k2" d="M4 30H30L56 40H72L118 30H136M4 70H30L56 60H72L118 70H136"/>
+<rect class="pu" x="16.5" y="12" width="3" height="18" fill="#1565c0"/>
+<rect class="pu" x="62.5" y="26" width="3" height="14" fill="#1565c0"/>
+<rect class="kt" x="16" y="6" width="4" height="24"/>
+<rect class="kt" x="62" y="6" width="4" height="34"/>
+<path class="g" d="M70 12H78M70 26H78"/>
+<path class="k" d="M75 12V26"/>
+<text x="81" y="22">Δh ∝ ΔP</text>
+<text x="24" y="10">P1</text><text x="70" y="8">P2</text>
+<path class="b fl" d="M8 50H26" marker-end="url(#ab)"/>
+<path class="b fl" d="M82 50H110" marker-end="url(#ab)"/>
+<text x="4" y="84">Inlet</text>
+<text x="64" y="84" class="tm">Throat</text>
+<text x="136" y="84" class="te">Q ∝ √ΔP</text>`,
+    description: `Measures flow rate from the pressure difference created by a smooth constriction. Fluid accelerates through the converging section into the throat and, by Bernoulli's principle, its static pressure falls; the differential pressure ΔP = P<sub>1</sub> − P<sub>2</sub> between the inlet and throat taps, measured with a DP transmitter or manometer, gives the flow rate as Q = C<sub>d</sub>·A<sub>2</sub>·√(2ΔP/(ρ(1 − β⁴))), so Q ∝ √ΔP. The gradual diverging cone recovers most of the pressure, giving lower permanent loss than an orifice plate. Applications include water and wastewater mains, process steam, gas and air measurement, and HVAC duct flow.`
+  },
+  {
+    id: 42, name: 'Thermal Mass Flow Sensor', acronym: 'Calorimetric / hot-wire, MAF', category: 'flow',
+    measuredQuantity: 'Mass flow rate of gas', outputType: 'Analog voltage or digital (frequency / I²C)',
+    apps: ['Mass-flow controllers in semiconductor fabs', 'Automotive mass-air-flow (MAF)', 'Compressed-air leak monitoring'],
+    svg: `<rect x="4" y="16" width="132" height="24" fill="#e3f0fb"/>
+<path class="k2" d="M4 16H136M4 40H136"/>
+<rect x="36" y="10" width="12" height="6" fill="#1565c0"/><rect class="pu" x="62" y="10" width="14" height="6" fill="#c62828"/><rect x="90" y="10" width="12" height="6" fill="#1565c0"/>
+<text x="42" y="28" class="tm">T1</text><text x="69" y="28" class="tm">Heater</text><text x="96" y="28" class="tm">T2</text>
+<path class="b fl" d="M8 35H128" marker-end="url(#ab)"/>
+<text x="2" y="8">ΔT = T2 − T1 ∝ ṁ</text>
+<path class="g" d="M8 84H134"/>
+<path class="g dash" d="M14 82C50 82 56 52 69 52C82 52 88 82 124 82"/>
+<path class="r" d="M14 82C56 82 66 50 80 54C92 58 100 82 130 82"/>
+<text x="98" y="56" class="tr">With flow</text>
+<text x="14" y="72">No flow</text>`,
+    description: `Measures the mass flow rate of gases, and with suitable designs liquids, directly and without pressure or temperature correction. A small heater warms the flowing fluid while temperature sensors upstream (T1) and downstream (T2) measure the temperature profile; with no flow the profile is symmetric, and as flow increases heat is carried downstream so the difference ΔT = T2 − T1 rises in proportion to the mass flow ṁ and the fluid's specific heat. A constant-temperature anemometer variant instead measures the power needed to keep a heated element above ambient (King's law). Applications include mass-flow controllers in semiconductor fabs, automotive mass-air-flow (MAF) sensors, compressed-air leak monitoring and biogas measurement.`
+  },
+  {
+    id: 43, name: 'Condenser / Electret Microphone', acronym: 'Capacitor, electret and MEMS microphones', category: 'acou',
+    measuredQuantity: 'Sound pressure in air', outputType: 'Analog (mV) or Digital (PDM / I²S for MEMS)',
+    apps: ['Studio and broadcast recording', 'Sound-level and measurement meters', 'Phones, laptops and hearing aids'],
+    svg: `<path class="b fl" d="M10 30Q16 45 10 60M20 26Q28 45 20 64M30 22Q40 45 30 68"/>
+<text x="2" y="14" class="tb">Sound</text>
+<path class="pu" d="M44 16Q47 45 44 74" fill="none" stroke="#1565c0" stroke-width="1.6"/>
+<path d="M56 18V72" stroke="#1d1d1f" stroke-width="4" stroke-dasharray="6 3"/>
+<path class="k" d="M56 45H90M72 45V36M72 18V10"/>
+<rect class="k" x="68" y="18" width="8" height="18"/>
+<circle cx="72" cy="45" r="1.6" fill="#1d1d1f"/>
+<text x="80" y="30">R</text>
+<text x="76" y="12">+48 V</text>
+<path class="k2" d="M90 36V54M95 36V54"/>
+<path class="k" d="M95 45H124"/><circle class="o" cx="126" cy="45" r="2" fill="#fff"/>
+<text x="108" y="40">Out</text>
+<path class="k" d="M44 74V80M38 80H50M40 83H48M42 86H46"/>
+<text x="34" y="10">Diaphragm</text>
+<text x="58" y="86">Backplate</text>
+<text x="96" y="68">C = εA / d</text>`,
+    description: `Measures sound pressure in air with a flat, wide frequency response. A thin conductive diaphragm sits a few tens of micrometres in front of a perforated fixed backplate, forming a capacitor C = εA/d; sound waves move the diaphragm and change the gap d, and because the charge is held fixed by a polarising voltage (often 48 V phantom power) or a permanently charged electret, the voltage V = Q/C varies with the sound pressure. A built-in JFET or amplifier buffers the very high-impedance signal, and MEMS versions integrate the capsule and an ADC on silicon with PDM or I²S output. Applications include studio recording, measurement microphones in sound-level meters, MEMS microphones in phones and laptops, and hearing aids.`
+  },
+  {
+    id: 44, name: 'Piezoelectric Vibration Sensor', acronym: 'Piezo accelerometer, IEPE / ICP', category: 'acou',
+    measuredQuantity: 'Vibration acceleration (g)', outputType: 'Analog (IEPE voltage, e.g. 100 mV/g)',
+    apps: ['Machine condition monitoring', 'Modal and structural testing', 'Engine knock sensors'],
+    svg: `<rect class="o" x="26" y="70" width="68" height="8" fill="url(#hatch)"/>
+<rect class="o" x="34" y="14" width="52" height="56" rx="2" fill="#f4f5f7"/>
+<rect x="56" y="18" width="8" height="8" fill="#3b3b3b"/>
+<rect class="o" x="44" y="26" width="32" height="24" fill="#7a7f88"/>
+<text x="60" y="41" class="tm tw">Mass m</text>
+<rect class="o pu" x="44" y="52" width="32" height="10" fill="#d6e8f7"/>
+<text x="60" y="59.5" class="tm">Piezo</text>
+<rect class="o" x="86" y="36" width="10" height="10" fill="#c3c7cd"/>
+<path class="k" d="M96 41H104"/>
+<path class="b fl" d="M104 41q3-8 6 0t6 0 6 0 6 0 6 0"/>
+<text x="104" y="28" class="tb">q(t) ∝ a</text>
+<text x="100" y="62">IEPE amp</text>
+<path class="r pu" d="M14 50V80" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="6" y="44" class="tr">Vib.</text>
+<text x="24" y="88">Mounting surface</text>`,
+    description: `Measures the vibration acceleration of machines and structures over a wide frequency band. Inside the stud-mounted housing a seismic mass is preloaded onto a piezoceramic element; when the base vibrates the mass exerts a force F = m·a on the crystal, which generates a charge proportional to acceleration, and an IEPE (ICP) version converts it to a low-impedance voltage, typically 100 mV/g, with a built-in amplifier. A high resonant frequency gives a usable range from a few hertz to beyond 10 kHz, ideal for detecting bearing and gear faults. Applications include machine condition monitoring, modal and structural testing, automotive engine knock sensors and seismic vibration surveys.`
+  },
+  {
+    id: 45, name: 'Geophone', acronym: 'Moving-coil seismic velocity sensor', category: 'acou',
+    measuredQuantity: 'Ground vibration velocity', outputType: 'Analog (self-generated voltage)',
+    apps: ['Seismic exploration surveys', 'Earthquake and microseismic monitoring', 'Perimeter intrusion detection'],
+    svg: `<rect x="2" y="70" width="136" height="20" fill="#efe4d2"/>
+<path class="k" d="M2 70H138"/>
+<rect class="o" x="40" y="8" width="50" height="56" rx="3" fill="#f4f5f7"/>
+<path d="M58 64L65 86L72 64Z" fill="#3b3b3b"/>
+<rect x="58" y="22" width="14" height="17" fill="#c62828"/><rect x="58" y="39" width="14" height="17" fill="#1565c0"/>
+<text x="65" y="33" class="tm tw">N</text><text x="65" y="50" class="tm tw">S</text>
+<g class="sh"><rect x="48" y="26" width="7" height="26" fill="#b87333"/><rect x="75" y="26" width="7" height="26" fill="#b87333"/>
+<path d="M48 30H55M48 34H55M48 38H55M48 42H55M48 46H55M75 30H82M75 34H82M75 38H82M75 42H82M75 46H82" stroke="#6b3e17" stroke-width=".8"/></g>
+<path class="kt" d="M51 26V22l-3-2l6-2l-6-2l6-2l-3-2V8M78 26V22l-3-2l6-2l-6-2l6-2l-3-2V8"/>
+<path class="k" d="M90 30H112"/>
+<text x="94" y="24">V ∝ velocity</text>
+<text x="94" y="46">Coil (moves)</text>
+<text x="2" y="36">Fixed</text><text x="2" y="45">magnet</text>
+<path class="r fl" d="M6 80q4-5 8 0t8 0 8 0 8 0"/>
+<text x="80" y="84">Ground motion</text>`,
+    description: `Measures ground velocity caused by seismic waves. A coil is suspended on springs around a permanent magnet fixed to the case, which is spiked into the ground; when the ground moves, the case and magnet move with it while the inertial coil lags behind, and the relative motion of the coil in the magnetic field induces a voltage proportional to velocity by Faraday's law. Natural frequencies are typically 4.5–14 Hz, above which the response is flat, and no external power is required. Applications include seismic reflection surveys for oil, gas and minerals, earthquake and microseismic monitoring, and perimeter intrusion detection.`
+  },
+  {
+    id: 46, name: 'Hydrophone', acronym: 'Underwater piezoelectric microphone', category: 'acou',
+    measuredQuantity: 'Underwater sound pressure', outputType: 'Analog (voltage, via preamplifier)',
+    apps: ['Passive and active sonar', 'Marine-mammal and ocean-noise research', 'Underwater acoustic communication'],
+    svg: `<path d="M0 14q5-3 10 0t10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0V90H0Z" fill="#e6f1fa"/>
+<path class="b" d="M0 14q5-3 10 0t10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0"/>
+<path class="k" d="M70 40V4"/>
+<rect class="o" x="62" y="40" width="16" height="28" rx="4" fill="#4a4a4a"/>
+<rect class="pu" x="65" y="46" width="10" height="16" fill="#d6e8f7"/>
+<circle class="pu" cx="8" cy="58" r="3" fill="#c62828"/>
+<path class="r fl" d="M22 46Q28 58 22 70M32 42Q40 58 32 74M42 38Q52 58 42 78"/>
+<path class="g" d="M76 54H84"/>
+<text x="76" y="26">Cable to preamp</text>
+<text x="86" y="56">PZT element</text>
+<text x="86" y="66">in urethane boot</text>
+<text x="4" y="88">Acoustic pressure p(t)</text>
+<text x="136" y="86" class="te">V ∝ p</text>`,
+    description: `Measures sound pressure underwater. A piezoelectric ceramic element, commonly a PZT cylinder or sphere, is encapsulated in an acoustically transparent polyurethane boot; incoming pressure waves compress the ceramic and generate a proportional voltage, with typical sensitivities around −200 dB re 1 V/µPa and an omnidirectional response at low frequencies. A preamplifier close to the element drives the signal along the cable. Applications include passive and active sonar, marine-mammal and ocean-noise research, underwater acoustic communication, and marine seismic streamer surveys.`
+  },
+  {
+    id: 47, name: 'MQ-Series Metal-Oxide Gas Sensor', acronym: 'MOS chemiresistor, MQ-2 / MQ-7 / MQ-135', category: 'chem',
+    measuredQuantity: 'Combustible and reducing gases (ppm)', outputType: 'Analog (voltage across load resistor), plus digital threshold on modules',
+    apps: ['Gas-leak alarms', 'Breathalysers', 'Indoor air-quality monitors'],
+    svg: `<path class="o" d="M10 50V30A20 20 0 0 1 50 30V50Z" fill="#eceef1"/>
+<path class="g" d="M12 30H48M12 36H48M12 42H48M20 14V50M30 10V50M40 14V50"/>
+<path class="r pu" d="M18 46l3-5l3 5l3-5l3 5l3-5l3 5l3-5l3 5"/>
+<rect class="o" x="6" y="50" width="48" height="8" fill="#c3c7cd"/>
+<path class="k" d="M12 58V72M20 58V72M28 58V72M36 58V72M44 58V72M52 58V72"/>
+<text x="4" y="8">Mesh cap</text>
+<text x="2" y="84">SnO₂ + heater</text>
+<path class="y fl" d="M76 30H56" marker-end="url(#ay)"/>
+<text x="60" y="24" class="ty">Gas</text>
+<path class="k" d="M100 10V16M100 34V48M100 64V74M94 74H106M96 77H104M98 80H102"/>
+<rect class="k" x="96" y="16" width="8" height="18"/>
+<path class="k" d="M88 38L112 12" marker-end="url(#a)"/>
+<rect class="k" x="96" y="48" width="8" height="16"/>
+<circle cx="100" cy="44" r="1.6" fill="#1d1d1f"/>
+<path class="k" d="M100 44H126"/><circle class="o" cx="128" cy="44" r="2" fill="#fff"/>
+<text x="112" y="40">Vout</text>
+<text x="104" y="8">VC 5 V</text>
+<text x="80" y="27">Rs</text>
+<text x="84" y="60">RL</text>`,
+    description: `Detects combustible and reducing gases such as LPG, methane, hydrogen, alcohol vapour, carbon monoxide and smoke. A tin dioxide (SnO₂) semiconductor layer is held at 200–400 °C by a built-in heater; in clean air, oxygen adsorbed on its surface traps free electrons and keeps resistance high, and when a reducing gas reacts with this oxygen the electrons are released and the sensing resistance R<sub>s</sub> falls, which a load resistor R<sub>L</sub> converts into a rising voltage. Concentration is read from the R<sub>s</sub>/R<sub>0</sub> curve on the datasheet after a burn-in period, and the sensors are cross-sensitive between gases. Variants such as MQ-2 (LPG, smoke), MQ-3 (alcohol), MQ-7 (CO) and MQ-135 (air quality) are used in gas-leak alarms, breathalysers and air-quality monitors.`
+  },
+  {
+    id: 48, name: 'Electrochemical CO Sensor', acronym: 'Three-electrode amperometric cell', category: 'chem',
+    measuredQuantity: 'Carbon monoxide concentration (ppm)', outputType: 'Analog (nA current, via potentiostat / TIA)',
+    apps: ['Home CO alarms', 'Portable gas detectors', 'Car-park ventilation control'],
+    svg: `<path class="y fl" d="M55 2V19" marker-end="url(#ay)"/>
+<text x="60" y="10" class="ty">CO in</text>
+<rect class="o" x="20" y="22" width="70" height="56" rx="3" fill="#f3f0f8"/>
+<path d="M20 22H90" stroke="#1d1d1f" stroke-width="2.5" stroke-dasharray="6 2"/>
+<rect x="26" y="27" width="58" height="4" fill="#3b3b3b"/>
+<rect x="34" y="47" width="42" height="3" fill="#7a7f88"/>
+<rect x="26" y="68" width="58" height="4" fill="#3b3b3b"/>
+<path class="k" d="M84 29H96M76 48.5H96M84 70H96"/>
+<text x="98" y="32">WE</text><text x="98" y="51">RE</text><text x="98" y="73">CE</text>
+<text x="34" y="42">Electrolyte</text>
+<path class="b fl" d="M55 54V64" marker-end="url(#ab)"/>
+<text x="60" y="62" class="tb">H⁺</text>
+<text x="110" y="62">I ∝ ppm</text>
+<text x="4" y="88">CO + H₂O → CO₂ + 2H⁺ + 2e⁻</text>`,
+    description: `Measures the concentration of carbon monoxide in parts per million. Gas diffuses through a capillary and porous membrane to the working electrode (WE), where CO is oxidised (CO + H₂O → CO₂ + 2H⁺ + 2e⁻), while oxygen is reduced at the counter electrode (½O₂ + 2H⁺ + 2e⁻ → H₂O); the resulting current, typically tens of nanoamps per ppm, is directly proportional to concentration. A reference electrode (RE) and potentiostat circuit hold the working electrode at a fixed potential for stability and selectivity. These cells are linear, very low-power and last two to five years, making them standard in home CO alarms, portable gas detectors, boiler flue analysers and car-park ventilation control.`
+  },
+  {
+    id: 49, name: 'NDIR CO₂ Sensor', acronym: 'Non-dispersive infrared, MH-Z19 / SCD30', category: 'chem',
+    measuredQuantity: 'CO₂ concentration (400–10,000 ppm)', outputType: 'Digital (UART / I²C) or PWM',
+    apps: ['Demand-controlled ventilation', 'Greenhouses and incubators', 'Medical capnography'],
+    svg: `<rect class="o" x="24" y="28" width="84" height="34" fill="#f4f5f7"/>
+<circle class="o" cx="15" cy="45" r="8" fill="#fff6d5"/>
+<path class="kt" d="M10 45l2-3l2 6l2-6l2 6l2-3"/>
+<rect x="108" y="30" width="4" height="30" fill="#c62828"/>
+<rect x="113" y="34" width="14" height="22" fill="#3b3b3b"/>
+<path class="r fl" d="M26 38H104" marker-end="url(#ar)"/>
+<path class="r fl" d="M26 52H104" marker-end="url(#ar)"/>
+<g class="pu"><g transform="translate(48 45)"><circle cx="-5" r="2.2" fill="#c62828"/><circle r="2.8" fill="#3b3b3b"/><circle cx="5" r="2.2" fill="#c62828"/></g>
+<g transform="translate(70 45)"><circle cx="-5" r="2.2" fill="#c62828"/><circle r="2.8" fill="#3b3b3b"/><circle cx="5" r="2.2" fill="#c62828"/></g>
+<g transform="translate(92 45)"><circle cx="-5" r="2.2" fill="#c62828"/><circle r="2.8" fill="#3b3b3b"/><circle cx="5" r="2.2" fill="#c62828"/></g></g>
+<path class="b" d="M60 8V26" marker-end="url(#ab)"/>
+<text x="66" y="14" class="tb">Gas in (diffusion)</text>
+<text x="2" y="70">IR lamp</text>
+<text x="136" y="72" class="te">4.26 µm filter</text>
+<text x="136" y="84" class="te">Thermopile</text>
+<text x="4" y="86">I = I₀ · e^(−kcl)</text>`,
+    description: `Measures carbon dioxide concentration by its absorption of infrared light. A broadband IR source shines through a gas chamber onto a thermopile or pyroelectric detector behind a narrow optical filter at 4.26 µm, the wavelength CO₂ absorbs strongly; the more CO₂ in the chamber, the less light reaches the detector, following the Beer–Lambert law I = I₀·e<sup>−kcl</sup>. A second reference channel at a non-absorbed wavelength, or automatic baseline correction, compensates for source ageing. NDIR sensors offer good selectivity and long life and are used for indoor air quality and demand-controlled ventilation, greenhouses, laboratory incubators and medical capnography.`
+  },
+  {
+    id: 50, name: 'pH Electrode Sensor', acronym: 'Combination glass electrode', category: 'chem',
+    measuredQuantity: 'Hydrogen-ion activity (pH 0–14)', outputType: 'Analog (mV, ≈59.16 mV/pH, high impedance)',
+    apps: ['Water and wastewater treatment', 'Hydroponics and swimming pools', 'Food and beverage production'],
+    svg: `<rect x="11" y="52" width="78" height="33" fill="#e3f0fb"/>
+<path class="k" d="M10 40V86H90V40"/>
+<path class="b" d="M11 52H89"/>
+<rect class="o" x="40" y="4" width="24" height="60" fill="#f4f5f7"/>
+<circle class="o pu" cx="52" cy="72" r="9" fill="#d6e8f7"/>
+<rect class="o" x="48" y="4" width="8" height="64" fill="#eaf3fc"/>
+<path d="M52 8V72M44 8V54" stroke="#7a7f88" stroke-width="1.2"/>
+<rect x="40" y="56" width="3" height="5" fill="#3b3b3b"/>
+<path class="g" d="M52 18H92M60 36H92M61 74H92"/>
+<text x="94" y="20">Ag/AgCl wire</text>
+<text x="94" y="38">KCl ref.</text>
+<text x="94" y="56">59.16 mV/pH</text>
+<text x="94" y="76">Glass bulb</text>
+<text x="12" y="48">Junction</text>
+<text x="14" y="82">Sample</text>`,
+    description: `Measures the acidity or alkalinity of an aqueous solution, that is, its hydrogen-ion activity. A thin, ion-selective glass membrane develops a potential that depends on the pH difference between an internal buffer (usually pH 7) and the sample; this is measured against a stable Ag/AgCl reference electrode in KCl that contacts the sample through a porous junction. The output follows the Nernst equation, about 59.16 mV per pH unit at 25 °C, and must be read by a very high-impedance amplifier with temperature compensation and periodic calibration in buffer solutions. Applications include water and wastewater treatment, swimming pools and hydroponics, food and beverage production, and laboratory analysis.`
+  },
+  {
+    id: 51, name: 'Capacitive Soil Moisture Sensor', acronym: 'Capacitive probe v1.2 (555-based)', category: 'chem',
+    measuredQuantity: 'Volumetric water content of soil', outputType: 'Analog (voltage falls as moisture rises)',
+    apps: ['Automated garden and farm irrigation', 'Precision agriculture', 'Greenhouse climate control'],
+    svg: `<path d="M0 40q8-3 16 0t16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0V90H0Z" fill="#e7d6bd"/>
+<g fill="#b89b72"><circle cx="10" cy="52" r="1.5"/><circle cx="26" cy="64" r="1.2"/><circle cx="84" cy="50" r="1.5"/><circle cx="96" cy="74" r="1.2"/><circle cx="120" cy="66" r="1.5"/><circle cx="14" cy="80" r="1.2"/><circle cx="132" cy="82" r="1.2"/><circle cx="36" cy="50" r="1"/></g>
+<use href="#drop" x="20" y="54"/><use href="#drop" x="104" y="56"/><use href="#drop" x="30" y="70"/><use href="#drop" x="122" y="44"/><use href="#drop" x="88" y="66"/>
+<path d="M48 4H76V70L62 84L48 70Z" fill="#222" stroke="#1d1d1f" stroke-width="1"/>
+<rect x="55" y="8" width="14" height="10" fill="#555"/>
+<text x="62" y="15.5" class="tm tw" style="font-size:5.5px">555</text>
+<path d="M53 26H71V66L62 76L53 66Z" fill="#3a3a3a" stroke="#c77d3a" stroke-width=".8" stroke-dasharray="2 1.5"/>
+<path class="b fl" d="M52 44C34 44 34 66 52 66"/>
+<path class="b fl" d="M72 44C90 44 90 66 72 66"/>
+<text x="84" y="14">Probe</text>
+<text x="84" y="30">C ↑ with water</text>
+<text x="4" y="88">Soil</text>
+<text x="82" y="88">εr water ≈ 80</text>`,
+    description: `Measures the volumetric water content of soil without exposed metal. The probe's copper electrode is sealed under the circuit board's solder mask, and the surrounding soil acts as the dielectric of a capacitor: because water has a relative permittivity of about 80 against roughly 4 for dry soil, the fringe-field capacitance rises as the soil gets wetter. An on-board 555 oscillator drives the electrode, and the rectified signal gives an analog output voltage that falls as moisture rises, so unlike resistive two-prong probes the sensor does not corrode, although each soil type needs a dry-and-wet calibration. Applications include automated garden and farm irrigation, precision-agriculture research, greenhouse control and landslide or embankment monitoring.`
+  },
+  {
+    id: 52, name: 'Capacitive Hygrometer', acronym: 'Polymer RH sensor, SHT31 / DHT22 / BME280', category: 'chem',
+    measuredQuantity: 'Relative humidity (0–100 % RH)', outputType: 'Digital (I²C or single-wire)',
+    apps: ['HVAC controls and weather stations', 'Data-centre and cleanroom monitoring', 'Museum and archive conservation'],
+    svg: `<rect class="o" x="10" y="62" width="120" height="10" fill="#c3c7cd"/>
+<rect x="20" y="56" width="100" height="6" fill="#3b3b3b"/>
+<rect x="20" y="38" width="100" height="18" fill="#f6e6b5"/>
+<path d="M20 36H120" stroke="#3b3b3b" stroke-width="4" stroke-dasharray="7 3"/>
+<g class="pu"><g transform="translate(30 20)"><circle r="3" fill="#1565c0"/><circle cx="-3" cy="2.6" r="1.6" fill="#fff" stroke="#1565c0" stroke-width=".7"/><circle cx="3" cy="2.6" r="1.6" fill="#fff" stroke="#1565c0" stroke-width=".7"/></g>
+<g transform="translate(62 16)"><circle r="3" fill="#1565c0"/><circle cx="-3" cy="2.6" r="1.6" fill="#fff" stroke="#1565c0" stroke-width=".7"/><circle cx="3" cy="2.6" r="1.6" fill="#fff" stroke="#1565c0" stroke-width=".7"/></g>
+<g transform="translate(86 24)"><circle r="3" fill="#1565c0"/><circle cx="-3" cy="2.6" r="1.6" fill="#fff" stroke="#1565c0" stroke-width=".7"/><circle cx="3" cy="2.6" r="1.6" fill="#fff" stroke="#1565c0" stroke-width=".7"/></g>
+<g transform="translate(114 18)"><circle r="3" fill="#1565c0"/><circle cx="-3" cy="2.6" r="1.6" fill="#fff" stroke="#1565c0" stroke-width=".7"/><circle cx="3" cy="2.6" r="1.6" fill="#fff" stroke="#1565c0" stroke-width=".7"/></g></g>
+<path class="b fl" d="M46 18V31" marker-end="url(#ab)"/><path class="b fl" d="M100 18V31" marker-end="url(#ab)"/>
+<text x="70" y="50" class="tm">Polyimide (ε rises with RH)</text>
+<text x="2" y="8" class="tb">H₂O vapour</text>
+<text x="136" y="8" class="te">Porous top electrode</text>
+<text x="10" y="84">Substrate + bottom electrode</text>
+<text x="136" y="84" class="te">C ∝ RH</text>`,
+    description: `Measures the relative humidity (RH) of air, usually together with temperature. In the common capacitive type a thin hygroscopic polymer film, such as polyimide, lies between a bottom electrode and a porous top electrode; water molecules diffuse into the polymer in proportion to ambient RH, raising its permittivity and therefore the capacitance almost linearly. Integrated sensors combine the element with a temperature sensor, ADC and stored calibration, typically achieving ±2 % RH. Applications include HVAC controls and weather stations, data-centre and cleanroom monitoring, museum and archive conservation, and incubators and greenhouses.`
+  },
+  {
+    id: 53, name: 'Optical Smoke / Dust Sensor', acronym: 'Light-scattering detector, GP2Y1010 / PMS5003', category: 'chem',
+    measuredQuantity: 'Smoke and particulate matter (PM2.5, PM10)', outputType: 'Analog (GP2Y1010) or Digital (UART, PMS5003)',
+    apps: ['Residential and commercial smoke alarms', 'Air purifiers', 'Outdoor air-quality networks'],
+    svg: `<circle cx="60" cy="46" r="36" fill="#3a3d42"/>
+<circle cx="60" cy="46" r="36" fill="none" stroke="#1d1d1f" stroke-width="4" stroke-dasharray="6 4"/>
+<path d="M26 40L34 46L26 52Z" fill="#d98a00"/>
+<path class="y fl" d="M36 46H88" marker-end="url(#ay)"/>
+<path d="M90 36L96 46L90 56" fill="none" stroke="#9aa3ad" stroke-width="2"/>
+<rect x="54" y="72" width="12" height="6" fill="#9aa3ad"/>
+<g class="pu" fill="#e6e8eb"><circle cx="58" cy="43" r="1.6"/><circle cx="64" cy="49" r="1.3"/><circle cx="52" cy="50" r="1.2"/><circle cx="70" cy="42" r="1.4"/><circle cx="62" cy="38" r="1.1"/><circle cx="76" cy="51" r="1.3"/></g>
+<path class="y fl" d="M64 50L61 69" marker-end="url(#ay)"/>
+<path class="y fl" d="M70 41L78 28"/>
+<text x="2" y="27">IR LED</text>
+<text x="100" y="20">Smoke</text>
+<text x="100" y="50">Light trap</text>
+<text x="74" y="88">Photodiode</text>
+<text x="2" y="88">Dark chamber</text>`,
+    description: `Detects smoke and measures airborne particle concentration by light scattering. In a smoke detector or GP2Y1010 dust sensor an IR LED and a photodiode are mounted at an angle inside a dark chamber so that no direct light reaches the detector; when particles enter, they scatter light (Mie scattering) onto the photodiode and the output rises. Laser particle counters such as the PMS5003 use the same principle with a fan and a focused laser, counting individual scattering pulses and sizing particles from pulse height to report PM1.0, PM2.5 and PM10 in µg/m³. Applications include residential and commercial smoke alarms, air purifiers, outdoor air-quality networks and cleanroom monitoring.`
+  },
+  {
+    id: 54, name: 'Turbidity Sensor', acronym: 'Nephelometric turbidimeter', category: 'chem',
+    measuredQuantity: 'Turbidity (NTU)', outputType: 'Analog voltage or Digital (Modbus)',
+    apps: ['Drinking-water treatment compliance', 'River and wastewater monitoring', 'Washing machines and dishwashers'],
+    svg: `<rect class="o" x="50" y="24" width="40" height="40" fill="#efe6d2"/>
+<g fill="#a08a64"><circle cx="58" cy="32" r="1.3"/><circle cx="80" cy="30" r="1.1"/><circle cx="66" cy="54" r="1.4"/><circle cx="84" cy="52" r="1.2"/><circle cx="56" cy="58" r="1"/><circle cx="74" cy="36" r="1.2"/><circle cx="62" cy="40" r="1"/></g>
+<path d="M14 38L22 44L14 50Z" fill="#d98a00"/>
+<path class="y fl" d="M24 44H104" marker-end="url(#ay)"/>
+<rect x="108" y="36" width="8" height="16" fill="#3b3b3b"/>
+<rect x="62" y="74" width="16" height="8" fill="#3b3b3b"/>
+<path class="y fl" d="M70 46V71" marker-end="url(#ay)"/>
+<text x="120" y="47">180°</text>
+<text x="82" y="81">90°</text>
+<text x="2" y="62">LED 860 nm</text>
+<text x="2" y="12">NTU ∝ I90 / I180</text>
+<text x="56" y="20">Sample cell</text>`,
+    description: `Measures the cloudiness (turbidity) of a liquid caused by suspended particles. A light beam, typically from an 860 nm infrared LED per ISO 7027, passes through the sample; particles scatter the light, and a detector at 90° to the beam measures the scattered intensity, which rises with particle concentration and is reported in nephelometric turbidity units (NTU). A second detector at 180° measures transmitted light, and using the ratio of the two compensates for sample colour and source ageing. Applications include drinking-water treatment compliance, wastewater and river monitoring, and wash-water sensing in washing machines and dishwashers.`
+  },
+  {
+    id: 55, name: 'PPG Heart Rate / SpO₂ Sensor', acronym: 'Photoplethysmography, MAX30102', category: 'bio',
+    measuredQuantity: 'Heart rate and blood oxygen saturation (SpO₂)', outputType: 'Digital (I²C, 18-bit samples)',
+    apps: ['Fingertip pulse oximeters', 'Smartwatches and fitness bands', 'Bedside patient monitors'],
+    svg: `<path class="o" d="M4 30H80Q100 30 100 44Q100 56 80 56H4Z" fill="#f6d5c4"/>
+<path class="pu" d="M4 44H88" stroke="#c62828" stroke-width="3" opacity=".5"/>
+<rect x="30" y="60" width="50" height="10" rx="1" fill="#3b3b3b"/>
+<rect x="34" y="61" width="6" height="6" fill="#e53935"/><rect x="46" y="61" width="6" height="6" fill="#8b0000"/><rect x="62" y="61" width="10" height="6" fill="#9aa3ad"/>
+<path class="fl" d="M37 60C40 40 62 40 66 59" fill="none" stroke="#e53935" stroke-width="1.3" marker-end="url(#ar)"/>
+<path class="fl" d="M49 60C52 48 60 48 64 59" fill="none" stroke="#8b0000" stroke-width="1.3"/>
+<text x="37" y="80" class="tm">Red</text><text x="49" y="80" class="tm">IR</text><text x="67" y="80" class="tm">PD</text>
+<text x="8" y="24">Fingertip</text>
+<path class="r fl" d="M104 80c2 0 3-14 6-14c3 0 3 7 5 7c2 0 2-3 4-3c3 0 4 10 9 10c2 0 3-14 6-14c3 0 3 7 4 7"/>
+<text x="104" y="58">PPG</text>
+<text x="2" y="89">SpO₂ from R = (AC/DC)red / (AC/DC)IR</text>`,
+    description: `Measures heart rate and blood oxygen saturation (SpO₂) optically. Red (660 nm) and infrared (880–940 nm) LEDs shine into the tissue and a photodiode measures the reflected or transmitted light; each heartbeat increases arterial blood volume and absorption, producing a small pulsatile (AC) signal on a large steady (DC) level, the photoplethysmogram. Because oxygenated and deoxygenated haemoglobin absorb red and IR light differently, SpO₂ is calculated from the ratio R = (AC/DC)<sub>red</sub> / (AC/DC)<sub>IR</sub> using a calibration curve. Applications include fingertip pulse oximeters, smartwatches and fitness bands, bedside patient monitors and sleep studies.`
+  },
+  {
+    id: 56, name: 'ECG Electrode', acronym: 'Ag/AgCl biopotential electrode', category: 'bio',
+    measuredQuantity: 'Cardiac biopotential (≈1 mV at the skin)', outputType: 'Analog (via instrumentation amplifier, e.g. AD8232)',
+    apps: ['12-lead diagnostic ECG', 'Holter and wearable monitors', 'ICU telemetry and stress testing'],
+    svg: `<path d="M2 42q8-3 16 0t16 0 16 0 16 0V54H2Z" fill="#f6d5c4"/>
+<rect x="20" y="34" width="26" height="8" fill="#cfe3f3"/>
+<rect x="24" y="30" width="18" height="4" fill="#9aa3ad"/>
+<rect class="o" x="8" y="24" width="50" height="6" rx="3" fill="#fff"/>
+<rect x="28" y="14" width="10" height="10" rx="2" fill="#3b3b3b"/>
+<path class="k" d="M33 14V6H60"/>
+<text x="2" y="20">Snap</text>
+<text x="2" y="66">Ag/AgCl + gel</text>
+<text x="2" y="78">Skin</text>
+<path class="r fl" d="M64 48h6q3-5 6 0h4l2 3l3-26l3 30l2-7h6q5-9 10 0h6q3-5 6 0h4l2 3l3-26l3 30l2-7h6"/>
+<text x="85" y="21" class="tm">R</text>
+<text x="73" y="41" class="tm">P</text>
+<text x="101" y="39" class="tm">T</text>
+<text x="80" y="60" class="tm">Q</text>
+<text x="89" y="64" class="tm">S</text>
+<text x="70" y="80">≈ 1 mV at skin</text>`,
+    description: `Measures the heart's electrical activity, a biopotential of about 1 mV at the skin surface. A silver/silver-chloride electrode with a conductive electrolyte gel converts ionic current in the body into electronic current in the lead wire; Ag/AgCl is nearly non-polarisable, giving a low, stable half-cell potential and low motion noise. Signals from several electrodes feed an instrumentation amplifier with very high common-mode rejection, such as the AD8232, to recover the P wave, QRS complex and T wave. Applications include 12-lead diagnostic ECGs, Holter and wearable monitors, ICU telemetry and stress testing, and the same electrodes serve for EMG and EEG.`
+  },
+  {
+    id: 57, name: 'Capacitive Fingerprint Sensor', acronym: 'Capacitive pixel array, 500 dpi', category: 'bio',
+    measuredQuantity: 'Ridge–valley pattern of a fingertip', outputType: 'Digital (image or match result via SPI / UART)',
+    apps: ['Smartphone and laptop unlock', 'Door access control', 'Time-and-attendance systems'],
+    svg: `<path d="M4 34q6 8 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0V12H4Z" fill="#f6d5c4" stroke="#1d1d1f" stroke-width="1.2"/>
+<rect x="4" y="40" width="132" height="4" fill="#d5d8dd"/>
+<g class="pu" fill="#1565c0"><rect x="7" y="46" width="6" height="4"/><rect x="19" y="46" width="6" height="4"/><rect x="31" y="46" width="6" height="4"/><rect x="43" y="46" width="6" height="4"/><rect x="55" y="46" width="6" height="4"/><rect x="67" y="46" width="6" height="4"/><rect x="79" y="46" width="6" height="4"/><rect x="91" y="46" width="6" height="4"/><rect x="103" y="46" width="6" height="4"/><rect x="115" y="46" width="6" height="4"/><rect x="127" y="46" width="6" height="4"/></g>
+<text x="8" y="24">Finger</text>
+<text x="4" y="62">Ridge → close → high C</text>
+<text x="4" y="74">Valley → air gap → low C</text>
+<text x="4" y="86">≈ 50 µm pitch, 500 dpi</text>
+<ellipse class="kt" cx="116" cy="74" rx="3" ry="4"/><ellipse class="kt" cx="116" cy="74" rx="6" ry="7"/><ellipse class="kt" cx="116" cy="74" rx="9" ry="10"/><ellipse class="kt" cx="116" cy="74" rx="12" ry="13"/>`,
+    description: `Captures the pattern of ridges and valleys on a fingertip for identity verification. A capacitive sensor has a dense array of tiny conductive plates (about 50 µm pitch, 500 dpi) under a thin protective coating; ridges touching the surface sit closer to the plates and form a larger capacitance than valleys, which are separated by an air gap, so scanning the array produces a greyscale image of the print. Matching software extracts minutiae such as ridge endings and bifurcations and compares them with stored templates, while optical and ultrasonic sensors are alternative technologies. Applications include smartphone and laptop unlocking, door access control, time-and-attendance systems, and national ID and border control.`
+  },
+  {
+    id: 58, name: 'Current Transformer / Hall Current Sensor', acronym: 'CT (SCT-013) and ACS712', category: 'bio',
+    measuredQuantity: 'Electric current (AC for CT; AC and DC for ACS712)', outputType: 'Analog (CT: current into burden resistor; ACS712: Vcc/2 + 185 mV/A)',
+    apps: ['Energy metering and home energy monitors', 'Motor current monitoring', 'Overcurrent protection'],
+    svg: `<circle cx="28" cy="40" r="15" fill="none" stroke="#9aa3ad" stroke-width="8"/>
+<circle cx="28" cy="40" r="15" fill="none" stroke="#b87333" stroke-width="9" stroke-dasharray="1.4 2.6"/>
+<circle class="kt" cx="28" cy="40" r="19.5"/><circle class="kt" cx="28" cy="40" r="10.5"/>
+<g class="pu"><circle class="o" cx="28" cy="40" r="4.5" fill="#fff"/><circle cx="28" cy="40" r="1.6" fill="#1d1d1f"/></g>
+<text x="28" y="68" class="tm">Ip</text>
+<path class="k" d="M46 32H58V35M46 48H58V45"/>
+<rect class="k" x="55" y="35" width="6" height="10"/>
+<text x="50" y="58">RB</text>
+<path class="g dash" d="M66 4V62"/>
+<rect x="88" y="22" width="32" height="36" rx="1.5" fill="#333"/>
+<path d="M82 27H88M82 36H88M82 45H88M82 54H88M120 27H126M120 36H126M120 45H126M120 54H126" stroke="#9aa3ad" stroke-width="3"/>
+<path d="M88 31.5H104V49.5H88" fill="none" stroke="#c77d3a" stroke-width="4"/>
+<path class="r fl" d="M90 31.5H100" marker-end="url(#ar)"/>
+<path class="r fl" d="M101 49.5H91" marker-end="url(#ar)"/>
+<rect x="108" y="36" width="8" height="9" fill="#d6e8f7"/>
+<text x="104" y="18" class="tm">ACS712</text>
+<text x="68" y="33">IP+</text>
+<text x="68" y="52">IP−</text>
+<text x="2" y="10">Toroid CT</text>
+<text x="72" y="72">Vcc/2 + 185 mV/A</text>
+<text x="72" y="84">Hall IC</text>
+<text x="2" y="86">CT: Is = Ip / N</text>`,
+    description: `Measures electric current without breaking the circuit, using two common methods. A current transformer (left) passes the conductor through a toroidal core as a one-turn primary; an N-turn secondary carries I<sub>s</sub> = I<sub>p</sub>/N into a burden resistor R<sub>B</sub> to give a proportional, isolated voltage, but it works for AC only and its secondary must never be left open-circuited while current flows. The ACS712 (right) routes the current through a 1.2 mΩ copper path inside the IC beside a Hall sensor, giving V<sub>out</sub> = V<sub>cc</sub>/2 + 185 mV/A (5 A version) for both AC and DC, with 2.1 kV RMS isolation. Applications include revenue and home energy metering, motor current monitoring, battery chargers and solar controllers, and overcurrent protection.`
+  }
+];
+
+const CAT = Object.fromEntries(CATS.map(c => [c.k, c]));
+const byId = Object.fromEntries(SENSORS.map(s => [s.id, s]));
+const $ = s => document.querySelector(s);
+const pad = n => String(n).padStart(2, '0');
+const strip = h => h.replace(/<[^>]+>/g, '');
+const norm = t => t.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
+SENSORS.forEach(s => {
+  const c = CAT[s.category];
+  s._t = [s.name, s.acronym, c.chip, c.full, strip(s.description), s.measuredQuantity, s.outputType, s.apps.join(' ')].map(norm).join(' ');
+});
+
+const fig = (s, cls) => `<svg class="${cls}" viewBox="0 0 160 100" width="160" height="100" role="img" aria-label="Drawing of ${s.name}"><g transform="translate(3 .5) scale(1.1)">${s.svg}</g></svg>`;
+const badge = c => `<span class="badge" style="--c:${c.c}">${c.chip}</span>`;
+const rowHTML = s => `<tr class="row" data-id="${s.id}" tabindex="0"><td class="n"><span class="no">${pad(s.id)}</span><b>${s.name}</b><i>${s.acronym}</i>${badge(CAT[s.category])}</td><td class="d"><button type="button" class="fig" aria-label="Enlarge drawing of ${s.name}">${fig(s, '')}</button></td><td class="x">${s.description}</td></tr>`;
+
+const tb = $('#tb');
+tb.innerHTML = CATS.map(c => {
+  const list = SENSORS.filter(s => s.category === c.k);
+  if (!list.length) return '';
+  return `<tr class="cat" data-cat="${c.k}"><td colspan="3" style="--c:${c.c}"><span>${c.full}</span><em>Sensors ${pad(list[0].id)}–${pad(list[list.length - 1].id)}</em></td></tr>` + list.map(rowHTML).join('');
+}).join('') + `<tr class="empty" hidden><td colspan="3">No sensors match “<span id="emptyQ"></span>”.<button type="button" id="clear">Clear search and filters</button></td></tr>`;
+
+const rows = [...tb.querySelectorAll('tr.row')];
+const catRows = [...tb.querySelectorAll('tr.cat')];
+const empty = tb.querySelector('tr.empty');
+let cat = 'all', q = '';
+
+const counts = {};
+SENSORS.forEach(s => counts[s.category] = (counts[s.category] || 0) + 1);
+const chips = $('#chips');
+chips.innerHTML = `<button type="button" class="chip" data-k="all" aria-pressed="true">All <em>${SENSORS.length}</em></button>` +
+  CATS.map(c => `<button type="button" class="chip" data-k="${c.k}" style="--c:${c.c}" aria-pressed="false"${counts[c.k] ? '' : ' disabled'}><i></i>${c.chip} <em>${counts[c.k] || 0}</em></button>`).join('');
+
+$('#stTotal').textContent = SENSORS.length;
+$('#stCats').textContent = CATS.length;
+
+function apply() {
+  const words = norm(q.trim()).split(/\s+/).filter(Boolean);
+  const vis = {};
+  let n = 0;
+  rows.forEach(r => {
+    const s = byId[r.dataset.id];
+    const ok = (cat === 'all' || s.category === cat) && words.every(w => s._t.includes(w));
+    r.hidden = !ok;
+    if (ok) { n++; vis[s.category] = 1; }
+  });
+  catRows.forEach(r => r.hidden = !vis[r.dataset.cat]);
+  empty.hidden = n > 0;
+  $('#emptyQ').textContent = q.trim() || (CAT[cat] ? CAT[cat].chip : '');
+  $('#stShown').textContent = n;
+  $('#count').innerHTML = `Showing <b>${n}</b> of <b>${SENSORS.length}</b>`;
+}
+
+chips.addEventListener('click', e => {
+  const b = e.target.closest('.chip');
+  if (!b || b.disabled) return;
+  cat = b.dataset.k;
+  chips.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === b));
+  apply();
+});
+const qi = $('#q');
+qi.addEventListener('input', () => { q = qi.value; apply(); });
+qi.addEventListener('keydown', e => { if (e.key === 'Escape') { qi.value = ''; q = ''; apply(); } });
+tb.addEventListener('click', e => {
+  if (e.target.closest('#clear')) {
+    qi.value = ''; q = ''; cat = 'all';
+    chips.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x.dataset.k === 'all'));
+    apply(); qi.focus(); return;
+  }
+  const r = e.target.closest('tr.row');
+  if (r) open(+r.dataset.id, r);
+});
+tb.addEventListener('keydown', e => {
+  const r = e.target.closest('tr.row');
+  if (r && e.target === r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(+r.dataset.id, r); }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && document.activeElement !== qi && !dlg.open) { e.preventDefault(); qi.focus(); }
+});
+
+const dlg = $('#dlg');
+let cur = null, back = null;
+function open(id, from) {
+  const s = byId[id], c = CAT[s.category];
+  cur = s;
+  if (from) back = from;
+  $('#mNo').textContent = 'Sensor ' + pad(s.id);
+  $('#mName').textContent = s.name;
+  $('#mAcr').textContent = s.acronym;
+  $('#mBadge').innerHTML = badge(c);
+  $('#mFig').innerHTML = fig(s, 'fx');
+  $('#mDesc').innerHTML = s.description;
+  $('#mQty').textContent = s.measuredQuantity;
+  $('#mOut').textContent = s.outputType;
+  $('#mCat').textContent = c.full;
+  $('#mApps').innerHTML = s.apps.map(a => `<li>${a}</li>`).join('');
+  if (!dlg.open) dlg.showModal();
+}
+function step(d) {
+  const ids = rows.filter(r => !r.hidden).map(r => +r.dataset.id);
+  if (!ids.length || !cur) return;
+  const i = ids.indexOf(cur.id);
+  const next = ids[(i + d + ids.length) % ids.length];
+  back = rows.find(r => +r.dataset.id === next) || back;
+  open(next);
+}
+$('#mClose').addEventListener('click', () => dlg.close());
+$('#mPrev').addEventListener('click', () => step(-1));
+$('#mNext').addEventListener('click', () => step(1));
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+dlg.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+  if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+});
+dlg.addEventListener('close', () => { if (back) back.focus(); });
+
+const tbtn = $('#theme');
+function setTheme(dark) {
+  document.body.classList.toggle('dark', dark);
+  tbtn.setAttribute('aria-pressed', dark);
+  tbtn.querySelector('span').textContent = dark ? 'Light mode' : 'Dark mode';
+}
+let saved = null;
+try { saved = localStorage.getItem('sensor-theme'); } catch (e) {}
+setTheme(saved === 'dark');
+tbtn.addEventListener('click', () => {
+  const d = !document.body.classList.contains('dark');
+  setTheme(d);
+  try { localStorage.setItem('sensor-theme', d ? 'dark' : 'light'); } catch (e) {}
+});
+
+const toastEl = $('#toast');
+let tt = 0;
+function toast(msg) {
+  toastEl.textContent = msg; toastEl.hidden = false;
+  clearTimeout(tt); tt = setTimeout(() => toastEl.hidden = true, 6500);
+}
+window.addEventListener('beforeprint', () => { if (dlg.open) dlg.close(); });
+$('#print').addEventListener('click', () => {
+  if (dlg.open) dlg.close();
+  const t = performance.now();
+  try { window.print(); } catch (e) {}
+  if (performance.now() - t < 250) toast('Printing is blocked in this embedded viewer. Press Ctrl+P (⌘P on Mac), or open the page in its own browser tab, then choose Save as PDF.');
+});
+
+apply();
+}
+</script>
+</body>
+</html>
